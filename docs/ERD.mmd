@@ -1,0 +1,163 @@
+%% Entity-relationship diagram for the `ecommerce` schema.
+%% Source of truth: the CREATE TABLE cells in each <Name>/<Name>.sql notebook.
+%% Rendered copy: ERD.svg (same folder). Preview this file in VS Code with a Mermaid extension or on GitHub.
+erDiagram
+    USERS      ||--o{ PRODUCTS    : "vendor_id (SET NULL)"
+    USERS      ||--o{ CARTS       : "user_id (CASCADE)"
+    USERS      ||--o{ ORDERS      : "user_id (RESTRICT)"
+    USERS      ||--o{ WISHLISTS   : "user_id (CASCADE)"
+    CARTS      ||--o{ CART_ITEMS  : "cart_id (CASCADE)"
+    CARTS      |o--o| ORDERS      : "orders.cart_id / carts.converted_order_id (SET NULL)"
+    ORDERS     ||--o{ ORDER_ITEMS : "order_id (CASCADE)"
+    PRODUCTS   ||--o{ CART_ITEMS  : "product_id (CASCADE)"
+    PRODUCTS   |o--o{ ORDER_ITEMS : "product_id (SET NULL)"
+    PRODUCTS   ||--o{ WISHLISTS   : "product_id (CASCADE)"
+    PRODUCTS   ||--o{ INVENTORY   : "product_id (CASCADE)"
+    WAREHOUSES ||--o{ INVENTORY   : "warehouse_id (CASCADE)"
+
+    USERS {
+        CHAR36   id PK "DEFAULT UUID()"
+        VARCHAR  email UK
+        VARCHAR  password_hash
+        VARCHAR  first_name
+        VARCHAR  last_name
+        VARCHAR  phone_number UK
+        ENUM     role "customer, admin, vendor, support"
+        ENUM     status "active, inactive, suspended, banned"
+        TINYINT  is_email_verified
+        TINYINT  is_phone_verified
+        VARCHAR  email_verification_token
+        VARCHAR  password_reset_token
+        DATETIME password_reset_expires
+        TINYINT  two_factor_enabled
+        DATETIME last_login_at
+        VARCHAR  avatar_url
+        DATE     date_of_birth
+        VARCHAR  preferred_locale
+        CHAR3    currency
+        INT      loyalty_points
+        TINYINT  marketing_opt_in
+        DATETIME created_at
+        DATETIME updated_at
+        DATETIME deleted_at "soft delete"
+    }
+
+    PRODUCTS {
+        CHAR36    id PK
+        VARCHAR   sku UK
+        VARCHAR   name
+        VARCHAR   slug UK
+        VARCHAR   short_description
+        TEXT      description
+        DECIMAL   price
+        DECIMAL   compare_at_price
+        DECIMAL   cost_price
+        CHAR3     currency
+        INT       stock_quantity
+        INT       low_stock_threshold
+        INT       weight_grams
+        ENUM      status "draft, active, inactive, out_of_stock, archived"
+        TINYINT   is_featured
+        CHAR36    category_id "no categories table yet"
+        CHAR36    vendor_id FK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        TIMESTAMP deleted_at "soft delete"
+    }
+
+    CARTS {
+        CHAR36   id PK
+        CHAR36   user_id FK
+        ENUM     status "active, converted, abandoned, merged"
+        CHAR3    currency
+        CHAR36   converted_order_id FK
+        DATETIME created_at
+        DATETIME updated_at
+        TINYINT  is_active_cart "generated; UNIQUE(user_id, is_active_cart)"
+    }
+
+    CART_ITEMS {
+        CHAR36   id PK
+        CHAR36   cart_id FK "UNIQUE(cart_id, product_id)"
+        CHAR36   product_id FK
+        INT      quantity "CHECK > 0"
+        DECIMAL  unit_price
+        DECIMAL  line_total "generated: unit_price * quantity"
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    ORDERS {
+        CHAR36   id PK
+        VARCHAR  order_number UK
+        CHAR36   user_id FK
+        CHAR36   cart_id FK
+        ENUM     status "pending ... returned"
+        ENUM     payment_status "pending ... partially_refunded"
+        ENUM     payment_method "card, upi, netbanking, wallet, cod"
+        VARCHAR  payment_reference
+        CHAR3    currency
+        DECIMAL  subtotal "CHECK chk_totals >= 0"
+        DECIMAL  discount_amount
+        DECIMAL  tax_amount
+        DECIMAL  shipping_amount
+        DECIMAL  total_amount
+        JSON     shipping_address
+        JSON     billing_address
+        VARCHAR  tracking_number
+        VARCHAR  carrier
+        VARCHAR  customer_note
+        DATETIME placed_at
+        DATETIME shipped_at
+        DATETIME delivered_at
+        DATETIME cancelled_at
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    ORDER_ITEMS {
+        CHAR36   id PK
+        CHAR36   order_id FK
+        CHAR36   product_id FK
+        VARCHAR  product_name "snapshot"
+        VARCHAR  product_sku "snapshot"
+        INT      quantity "CHECK > 0"
+        DECIMAL  unit_price
+        DECIMAL  discount_amount
+        DECIMAL  tax_amount
+        DECIMAL  line_total "generated"
+        DATETIME created_at
+    }
+
+    WAREHOUSES {
+        CHAR36  id PK
+        VARCHAR name
+        VARCHAR code UK
+    }
+
+    INVENTORY {
+        CHAR36   id PK
+        CHAR36   warehouse_id FK "UNIQUE(warehouse_id, product_id)"
+        CHAR36   product_id FK
+        INT      quantity_on_hand
+        INT      quantity_reserved
+        INT      quantity_available "generated: on_hand - reserved"
+        INT      reorder_point
+        INT      reorder_quantity
+        VARCHAR  bin_location
+        DATETIME last_restocked_at
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    WISHLISTS {
+        CHAR36   id PK
+        CHAR36   user_id FK "UNIQUE(user_id, product_id)"
+        CHAR36   product_id FK
+        ENUM     priority "low, medium, high"
+        VARCHAR  note
+        TINYINT  notify_on_restock
+        TINYINT  notify_on_price_drop
+        DATETIME created_at
+        DATETIME updated_at
+    }

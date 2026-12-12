@@ -52,6 +52,10 @@ MySql Ecommerce Project/
 │   ├── UsersTable.sql          # open with SQL Notebook
 │   └── README.md               # query-by-query explanation
 ├── ProductTable/ ... WishlistTable/, index/   # same layout
+├── docs/
+│   ├── ERD.mmd                 # full-schema ERD, Mermaid source (every column)
+│   ├── ERD.svg                 # rendered diagram (zoomable)
+│   └── ERD.png                 # rendered diagram (image)
 └── README.md
 ```
 
@@ -359,7 +363,16 @@ The many-to-many bridge between `users` and `products` for "save for later".
 
 ## Entity relationships
 
-The diagram below is laid out in landscape orientation — users on the left,
+**Full ERD:** [`docs/ERD.svg`](docs/ERD.svg) (also [`ERD.png`](docs/ERD.png)) shows
+every table with **every column**, its type, `PK`/`FK`/`UK` markers, generated
+columns, unique pairs and the `ON DELETE` rule on each relationship. Its source
+is [`docs/ERD.mmd`](docs/ERD.mmd). If you change a `CREATE TABLE`, edit the
+`.mmd` and re-render it (for example with the Mermaid Live Editor or
+`npx @mermaid-js/mermaid-cli -i docs/ERD.mmd -o docs/ERD.svg`).
+
+[![Full ERD](docs/ERD.svg)](docs/ERD.svg)
+
+The shorter diagram below is laid out in landscape orientation — users on the left,
 the order/cart flow through the middle, and the warehouse/inventory cluster
 on the right.
 
