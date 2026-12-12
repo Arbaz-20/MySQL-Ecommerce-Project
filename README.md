@@ -1,14 +1,15 @@
 # MySQL E-Commerce Database Project
 
 A learning-grade **relational database schema** for a realistic e-commerce
-application, built entirely in MySQL. The project models the seven core tables
-that almost every online store needs — users, products, carts, orders,
-inventory, warehouses, and wishlists — with proper primary keys, foreign keys,
-generated columns, ENUMs, indexes, and seed data.
+application, built entirely in MySQL. The project models the core tables
+that almost every online store needs (users, products, carts, orders,
+inventory, warehouses and wishlists) with primary keys, foreign keys,
+generated columns, ENUMs, indexes and seed data.
 
-It is delivered as a set of **MySQL Shell Notebooks** (`.mysql-notebook` files),
-one per table, so you can open each one in **MySQL Workbench / MySQL Shell for
-VS Code** and execute the cells block-by-block to see the schema come to life.
+Each table is a plain **`.sql` file** that opens as a notebook in VS Code with
+the **SQL Notebook** extension, with **one query per cell**, so you can run the
+queries one at a time and see each result table inline. Every folder also has a
+`README.md` that explains each query in its notebook.
 
 ---
 
@@ -16,8 +17,9 @@ VS Code** and execute the cells block-by-block to see the schema come to life.
 
 - [What is in this project](#what-is-in-this-project)
 - [Prerequisites](#prerequisites)
-- [Setup — from zero to a running database](#setup--from-zero-to-a-running-database)
+- [Setup: from zero to a running database](#setup-from-zero-to-a-running-database)
 - [How to run the notebooks](#how-to-run-the-notebooks)
+- [How the .sql files are structured](#how-the-sql-files-are-structured)
 - [Recommended load order](#recommended-load-order)
 - [The schema in detail](#the-schema-in-detail)
 - [Entity relationships](#entity-relationships)
@@ -29,53 +31,71 @@ VS Code** and execute the cells block-by-block to see the schema come to life.
 
 ## What is in this project
 
+Each table lives in its own folder with its notebook (`<Name>.sql`) and a
+`README.md` that explains **every query** in that notebook (the `-- Q<n>` tag
+in each cell matches the numbering in the README):
+
+| Folder | Queries | Creates | Topics |
+|--------|---------|---------|--------|
+| [UsersTable](UsersTable/README.md) | 20 | `users` (200 rows) | Database setup, UUID keys, ENUMs, `LIKE`, `AND`/`OR`/`NOT`, `UPDATE` |
+| [ProductTable](ProductTable/README.md) | 54 | `products` (500 rows) | Vendor FK, composite index, `EXPLAIN`, aggregates, subqueries, views, `ROLLBACK`, `INNER JOIN` |
+| [CartTable](CartTable/README.md) | 50 | `carts` (520), `cart_items` (1,240) | Generated columns, one-active-cart rule, `ALTER TABLE ... ADD CONSTRAINT`, FK audit via `information_schema` |
+| [OrderTable](OrderTable/README.md) | 21 | `orders`, `order_items` | `JSON`, `CHECK`, window `SUM() OVER ()`, `LEFT`/`INNER JOIN`, `AVG` |
+| [WarehouseTable](WarehouseTable/README.md) | 0 | (placeholder) | Minimal `warehouses` table that inventory needs |
+| [InventoryTable](InventoryTable/README.md) | 28 | `inventory` (1,075 rows) | M:N bridge carrying stock, signed generated column |
+| [WishlistTable](WishlistTable/README.md) | 17 | `wishlists` (516 rows) | M:N bridge with extra link data |
+| [index](index/README.md) | 14 | 2 indexes on `users` | `SHOW INDEX`, `EXPLAIN ANALYZE`, `CREATE INDEX` |
+
 ```
 MySql Ecommerce Project/
-├── UsersTable.mysql-notebook        # users
-├── ProductTable.mysql-notebook      # products (FK -> users as vendors)
-├── CartTable.mysql-notebook         # carts + cart_items
-├── OrderTable.mysql-notebook        # orders + order_items
-├── WarehouseTable.mysql-notebook    # warehouses (placeholder for warehouse DDL)
-├── InventoryTable.mysql-notebook    # inventory (M:N bridge: products x warehouses)
-└── WishlistTable.mysql-notebook     # wishlists (M:N bridge: users x products)
+├── UsersTable/
+│   ├── UsersTable.sql          # open with SQL Notebook
+│   └── README.md               # query-by-query explanation
+├── ProductTable/ ... WishlistTable/, index/   # same layout
+└── README.md
 ```
 
-Every notebook contains, in order:
-
-1. A `CREATE TABLE` statement for the table(s) it owns
-2. `DESC` / `SHOW TABLES` checks so you can verify the schema
-3. A `START TRANSACTION;` block followed by bulk `INSERT` statements with
-   realistic seed data (hundreds to thousands of rows)
-4. Sanity-check `SELECT` queries
-
 Each table uses `CHAR(36)` UUIDs as primary keys, soft-delete columns where
-appropriate, ENUMs for fixed-value status fields, and tight foreign-key
-constraints with explicit `ON DELETE` behavior.
+appropriate, ENUMs for fixed-value status fields, and foreign-key constraints
+with explicit `ON DELETE` behavior.
+
+These notebooks were originally written in the MySQL Shell for VS Code format
+(`.mysql-notebook`) and converted to `.sql`. Row counts and errors quoted as
+"the saved run" in the folder READMEs come from those original runs. The old
+files, with their saved results, are still in the git history (commit `0f59f6c`
+and earlier). The conversion:
+
+- dropped the MySQL Shell `\about` cells (they are not SQL);
+- split multi-statement cells (`START TRANSACTION; INSERT ...; COMMIT;`) into
+  one statement per cell;
+- added the missing `;` to three statements (CartTable Q6, index Q9 and Q10);
+- kept the `cart_items` seed once. The original CartTable had a second cell
+  that re-ran exactly the same inserts.
 
 ---
 
 ## Prerequisites
 
-| Tool | Version | Why |
-|------|---------|-----|
-| **MySQL Server** | 8.0+ | Schema uses `GENERATED ALWAYS AS ... STORED`, `CHECK` constraints, `JSON` columns, and `DEFAULT (UUID())` — all of which require 8.0+ |
-| **MySQL Shell** or **MySQL Workbench** | latest | Required to open `.mysql-notebook` files. Plain `mysql` CLI cannot open notebooks. |
-| (optional) **VS Code + MySQL Shell for VS Code** extension | latest | Lets you open the notebooks directly inside VS Code |
+| Tool | Purpose | Download |
+|------|---------|----------|
+| **MySQL Server 8.0+** | The database engine. The schema uses `GENERATED ALWAYS AS ... STORED`, `CHECK` constraints, `JSON` columns and `DEFAULT (UUID())`, which all need 8.0+ | https://dev.mysql.com/downloads/mysql/ |
+| **VS Code** | Editor | https://code.visualstudio.com/ |
+| **SQL Notebook** extension (by `cmoog`) | Opens `.sql` files as notebooks and runs each cell | VS Code Marketplace |
 
 > Why MySQL 8 specifically: tables use `JSON` (`orders.shipping_address`),
 > stored generated columns (`cart_items.line_total`, `inventory.quantity_available`,
-> `carts.is_active_cart`), and `CHECK` constraints — none of which work
+> `carts.is_active_cart`) and `CHECK` constraints, none of which work
 > reliably on MySQL 5.7 or earlier.
 
 ---
 
-## Setup — from zero to a running database
+## Setup: from zero to a running database
 
 ### 1. Install MySQL 8
 
 - **Windows:** download the MySQL Installer from
-  <https://dev.mysql.com/downloads/installer/> and pick "Server + Workbench +
-  Shell". Set a root password you will remember.
+  <https://dev.mysql.com/downloads/installer/> and pick "Server". Set a root
+  password you will remember.
 - **macOS:** `brew install mysql` then `brew services start mysql`.
 - **Linux:** `sudo apt install mysql-server` (Debian/Ubuntu) or equivalent.
 
@@ -88,9 +108,34 @@ mysql -u root -p -e "SELECT VERSION();"
 
 You should see `8.0.x` or `8.4.x`.
 
-### 2. Create the database
+### 2. Install the SQL Notebook extension
 
-The first notebook (`UsersTable.mysql-notebook`) does this for you with:
+1. Open VS Code.
+2. Open the **Extensions** sidebar (`Ctrl+Shift+X`).
+3. Search for **`SQL Notebook`** (publisher: **cmoog**, id `cmoog.sqlnotebook`).
+4. Click **Install**.
+5. A **SQL NOTEBOOK** panel appears in the Explorer sidebar. That's where you manage connections.
+
+### 3. Create a database connection
+
+1. In the **SQL NOTEBOOK** panel, click **+** (*New SQL Connection*).
+2. Fill in the form:
+
+   | Field | Value |
+   |-------|-------|
+   | Display name | `Local MySQL` (any label) |
+   | Database driver | `mysql` |
+   | Host | `localhost` |
+   | Port | `3306` |
+   | User | `root` |
+   | Password | your root password |
+   | Database | `ecommerce` (leave empty the very first time, before UsersTable Q1 creates it) |
+
+3. Click **Create**, then click the new connection in the panel to **connect**.
+
+### 4. Create the database
+
+The first notebook ([UsersTable](UsersTable/README.md), Q1) does this for you:
 
 ```sql
 CREATE DATABASE Ecommerce;
@@ -105,62 +150,88 @@ CREATE DATABASE IF NOT EXISTS ecommerce
   DEFAULT COLLATE utf8mb4_0900_ai_ci;
 ```
 
-### 3. Open the project folder
+### 5. Open a notebook
 
-In MySQL Workbench:
-**File → Open SQL Script…** does not work for notebooks. Instead use
-**File → Open MySQL Shell Notebook…** and pick a `.mysql-notebook` file.
-
-In VS Code with the *MySQL Shell for VS Code* extension installed:
-just open the project folder — the notebooks render as interactive cells.
-
-### 4. Connect to your MySQL server
-
-Inside Workbench / VS Code, create a connection:
-
-- Host: `127.0.0.1`
-- Port: `3306`
-- User: `root` (or a dedicated user you created)
-- Default schema: `ecommerce`
+1. **File → Open Folder…** and select the `MySql Ecommerce Project` folder.
+2. In the Explorer, right-click **`UsersTable/UsersTable.sql`**, then **Open With…**, then **SQL Notebook**.
+   (A normal double-click opens it as a plain SQL text file, which is also fine for reading.)
+3. To always open `.sql` files as notebooks, choose **Configure default editor for '*.sql'…** in the same *Open With* menu.
 
 ---
 
 ## How to run the notebooks
 
-Each `.mysql-notebook` file is a sequence of SQL cells. Inside MySQL Shell /
-Workbench:
+- Each **code cell holds exactly one query**, so run them one at a time.
+- Run a cell with the ▶ button to its left, or press **`Ctrl+Enter`**. **`Shift+Enter`** runs the cell and moves to the next one.
+- The result table appears directly under the cell.
+- The **markdown cells** (section headings) in between only organise the notebook; they don't run.
+- Run each notebook **top to bottom**, and the notebooks in the [load order](#recommended-load-order) below.
+- Seed blocks are wrapped in `START TRANSACTION` … `COMMIT` cells. Run the whole block; if an `INSERT` fails, run `ROLLBACK;` before trying again.
+- Results are not saved into the `.sql` file. Only the SQL text is stored.
 
-- Click the first cell.
-- Press **Ctrl + Enter** (or the ▶ button) to execute that cell.
-- Move to the next cell and repeat.
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+Enter` | Run the current cell |
+| `Shift+Enter` | Run the current cell and select the next |
+| `Ctrl+/` | Toggle a SQL line comment |
+| `Ctrl+S` | Save the notebook (writes the `.sql` file) |
 
-You can also select **Run All** to execute every cell in the notebook in order.
+---
+
+## How the .sql files are structured
+
+SQL Notebook stores a notebook as an ordinary `.sql` file:
+
+- **A blank line separates cells.** Each query is written with no blank lines inside it, followed by one blank line.
+- **Markdown cells** are written as `/*markdown ... */` comments.
+- Each code cell starts with a `-- Q<n>` comment that links it to the explanation in that folder's README.
+
+```sql
+/*markdown
+## Search users
+*/
+
+-- Q11
+SELECT * FROM users LIMIT 20 OFFSET 0;
+
+-- Q12
+SELECT * FROM users WHERE email='anika.wilson45@yahoo.com';
+```
+
+Because the file is plain SQL, you can also run it with any other client
+(MySQL Workbench, `mysql -u root -p < UsersTable/UsersTable.sql`, etc.).
 
 ---
 
 ## Recommended load order
 
-Foreign keys force a strict order. Run the notebooks **in this sequence**, top
-to bottom, the first time you set the database up:
+Foreign keys force a strict order. The first time you set the database up, run
+the notebooks **in this sequence**:
 
-| # | Notebook | Creates | Depends on |
-|---|----------|---------|------------|
-| 1 | `UsersTable.mysql-notebook` | `users` | — |
-| 2 | `ProductTable.mysql-notebook` | `products` | `users` (vendor FK) |
-| 3 | `WarehouseTable.mysql-notebook` | `warehouses` | — |
-| 4 | `InventoryTable.mysql-notebook` | `inventory` | `products`, `warehouses` |
-| 5 | `CartTable.mysql-notebook` | `carts`, `cart_items` | `users`, `products` |
-| 6 | `OrderTable.mysql-notebook` | `orders`, `order_items` | `users`, `products`, `carts` |
-| 7 | `WishlistTable.mysql-notebook` | `wishlists` | `users`, `products` |
+| # | Run | Creates | Depends on |
+|---|-----|---------|------------|
+| 1 | [UsersTable](UsersTable/README.md) (all) | `users` | — |
+| 2 | [ProductTable](ProductTable/README.md) (all) | `products` | `users` (vendor FK) |
+| 3 | [CartTable](CartTable/README.md) **Q1–Q5** | `carts`, `cart_items` | `users`, `products` |
+| 4 | [OrderTable](OrderTable/README.md) (all) | `orders`, `order_items` | `users`, `products`, `carts` |
+| 5 | [CartTable](CartTable/README.md) **Q6 onwards** | FK `carts → orders` + cart seed data | `orders` |
+| 6 | [WarehouseTable](WarehouseTable/README.md) | `warehouses` (placeholder, see its README) | — |
+| 7 | [InventoryTable](InventoryTable/README.md) (all) | `inventory` | `products`, `warehouses` |
+| 8 | [WishlistTable](WishlistTable/README.md) (all) | `wishlists` | `users`, `products` |
+| 9 | [index](index/README.md) (all) | extra indexes on `users` | `users` |
 
-The very last cell in `CartTable.mysql-notebook` adds an `ALTER TABLE` that
-links `carts.converted_order_id` back to `orders.id`. Run it **after** the
-orders notebook so the referenced table exists.
+`carts` and `orders` reference each other (`orders.cart_id` and
+`carts.converted_order_id`), which is why CartTable is split around OrderTable:
+create `carts` first, then `orders` (which points at carts), then add the
+`carts → orders` foreign key with `ALTER TABLE` (CartTable Q6).
 
-> The `WarehouseTable.mysql-notebook` is currently a placeholder (just
-> `\about`). If you do not have a `warehouses` table yet, create a minimal one
-> before running the inventory notebook — see
-> [Troubleshooting](#troubleshooting).
+> The `WarehouseTable` notebook is currently a placeholder. Create a minimal
+> `warehouses` table (and the eight warehouse rows the inventory seed uses)
+> before running the inventory notebook. See
+> [WarehouseTable/README.md](WarehouseTable/README.md).
+>
+> OrderTable has no seed data of its own. Its queries return empty results
+> until you insert orders.
 
 ---
 
@@ -259,7 +330,7 @@ CREATE TABLE warehouses (
 );
 ```
 
-…before `InventoryTable.mysql-notebook` will run.
+…before `InventoryTable/InventoryTable.sql` will run.
 
 ### `inventory`
 
@@ -578,7 +649,7 @@ A row references a `user_id` / `product_id` / `warehouse_id` that has not been
 inserted yet. Re-run the parent table's notebook first.
 
 **`Table 'ecommerce.warehouses' doesn't exist` while loading inventory**
-The `WarehouseTable.mysql-notebook` is a placeholder. Run the minimal
+The `WarehouseTable` notebook is a placeholder. Run the minimal
 `CREATE TABLE warehouses (...)` snippet shown in the [warehouses](#warehouses)
 section, then re-run the inventory notebook.
 
