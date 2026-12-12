@@ -1,0 +1,15 @@
+%% Relationships-only overview of the `ecommerce` schema (no columns).
+%% Full diagram with every column: ERD.mmd / ERD.svg.
+erDiagram
+    USERS      ||--o{ PRODUCTS    : "sells (vendor)"
+    USERS      ||--o{ CARTS       : "owns"
+    USERS      ||--o{ ORDERS      : "places"
+    USERS      ||--o{ WISHLISTS   : "saves"
+    CARTS      ||--o{ CART_ITEMS  : "contains"
+    CARTS      |o--o| ORDERS      : "converts to"
+    ORDERS     ||--o{ ORDER_ITEMS : "contains"
+    PRODUCTS   ||--o{ CART_ITEMS  : "added as"
+    PRODUCTS   |o--o{ ORDER_ITEMS : "sold as"
+    PRODUCTS   ||--o{ WISHLISTS   : "wished as"
+    PRODUCTS   ||--o{ INVENTORY   : "stocked as"
+    WAREHOUSES ||--o{ INVENTORY   : "stores"

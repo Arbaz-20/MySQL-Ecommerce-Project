@@ -1,0 +1,2038 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>E-Commerce Database: Complete Guide</title>
+<style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm;
+        @bottom-center { content: counter(page); font: 11pt 'Segoe UI', Calibri, Arial, sans-serif; color: #5b6b78; } }
+@page cover { margin: 0; @bottom-center { content: none; } }
+html { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 14pt; line-height: 1.5; color: #1d2731; }
+body { margin: 0; }
+p, li { orphans: 3; widows: 3; }
+.lead { font-size: 15pt; color: #34495e; }
+h1, h2, h3, h4 { color: #0b3d5c; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+h1 { font-size: 24pt; border-bottom: 2.5px solid #0b3d5c; padding-bottom: 6px; margin: 0 0 14px; break-before: page; page-break-before: always; }
+h2 { font-size: 18pt; margin: 26px 0 10px; }
+h3 { font-size: 15pt; margin: 20px 0 8px; }
+h4 { font-size: 14pt; margin: 16px 0 6px; }
+h3 .header-section-number, h4 .header-section-number { display: none; }
+.header-section-number { color: #5b8db8; margin-right: 10px; }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 12pt; background: #f1f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f6f8fa; border: 1px solid #d5dde5; border-left: 4px solid #0b3d5c; border-radius: 4px; padding: 10px 12px;
+      white-space: pre-wrap; word-break: break-word; break-inside: avoid; page-break-inside: avoid; }
+pre code { font-size: 11.5pt; background: none; padding: 0; line-height: 1.4; }
+table { border-collapse: collapse; width: 100%; font-size: 12pt; margin: 10px 0 16px; }
+th, td { border: 1px solid #b9c6d2; padding: 6px 8px; vertical-align: top; text-align: left; }
+th { background: #e8eef3; }
+td code, th code, li code, p code { overflow-wrap: break-word; }
+pre.long { break-inside: auto; page-break-inside: auto; }
+p:has(+ pre), p:has(+ div.sourceCode), p:has(+ table) { break-after: avoid; page-break-after: avoid; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+blockquote { margin: 14px 0; padding: 8px 14px; background: #fff8e6; border-left: 4px solid #e0a800; }
+blockquote p { margin: 6px 0; }
+a { color: #0b5c8c; text-decoration: none; }
+img { max-width: 100%; }
+figure.diagram { margin: 16px 0; text-align: center; break-inside: avoid; }
+figure.diagram img { width: 100%; border: 1px solid #d5dde5; border-radius: 4px; padding: 8px; box-sizing: border-box; }
+.full-erd { break-before: page; page-break-before: always; text-align: center; }
+.full-erd img { width: 100%; max-height: 255mm; object-fit: contain; }
+
+/* cover */
+.cover { page: cover; height: 297mm; box-sizing: border-box; padding: 0; position: relative;
+         background: linear-gradient(160deg, #0b3d5c 0%, #12557f 55%, #1d6fa3 100%); color: #fff; overflow: hidden; }
+.cover .band { position: absolute; left: 0; right: 0; bottom: 0; height: 92mm; background: #f4f7fa; }
+.cover .inner { position: absolute; left: 22mm; right: 22mm; top: 48mm; }
+.cover .tag { font-size: 13pt; letter-spacing: 3px; text-transform: uppercase; color: #a9d2f0; }
+.cover h1.title { font-size: 40pt; color: #fff; border: none; margin: 10px 0 14px; padding: 0; break-before: auto; page-break-before: auto; line-height: 1.12; }
+.cover .subtitle { font-size: 19pt; color: #dcebf7; max-width: 150mm; }
+.cover .chips { margin-top: 26px; }
+.cover .chip { display: inline-block; font-size: 12.5pt; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+               padding: 5px 12px; border-radius: 16px; margin: 0 8px 8px 0; }
+.cover .meta { position: absolute; left: 22mm; right: 22mm; bottom: 24mm; color: #34495e; font-size: 13pt; }
+.cover .meta table { font-size: 13pt; width: auto; margin: 0; }
+.cover .meta td { border: none; padding: 3px 18px 3px 0; }
+.cover .meta td:first-child { color: #5b6b78; }
+
+/* index */
+nav#TOC { break-before: page; page-break-before: always; }
+nav#TOC h1 { break-before: auto; page-break-before: auto; }
+nav#TOC ul { list-style: none; padding-left: 0; margin: 0; }
+nav#TOC > ul > li { margin-top: 8px; font-weight: 600; font-size: 14.5pt; }
+nav#TOC > ul > li > ul > li { font-weight: 400; font-size: 13pt; margin-top: 0; padding-left: 26px; line-height: 1.38; }
+nav#TOC a { color: #1d2731; display: flex; align-items: baseline; }
+nav#TOC a .t { flex: 0 1 auto; }
+nav#TOC a .dots { flex: 1 1 auto; border-bottom: 1.5px dotted #9aa9b6; margin: 0 6px; transform: translateY(-4px); }
+nav#TOC a .pg { flex: 0 0 auto; color: #0b3d5c; }
+nav#TOC .toc-section-number { display: inline-block; min-width: 34px; color: #5b8db8; }</style></head><body>
+<section class="cover">
+  <div class="inner">
+    <div class="tag">MySQL 8 · Project guide</div>
+    <h1 class="title">E-Commerce Database<br>Complete Guide</h1>
+    <div class="subtitle">Every table, every notebook and every query of the MySQL e-commerce project, from an empty server to a working database.</div>
+    <div class="chips">
+      <span class="chip">9 tables</span><span class="chip">8 notebooks</span><span class="chip">~200 queries</span>
+      <span class="chip">~4,000 seed rows</span><span class="chip">Full ERD</span>
+    </div>
+  </div>
+  <div class="band"></div>
+  <div class="meta"><table>
+    <tr><td>Project</td><td>MySql Ecommerce Project</td></tr>
+    <tr><td>Database</td><td><code>ecommerce</code> on MySQL Server 8.0+</td></tr>
+    <tr><td>Tools</td><td>VS Code + SQL Notebook extension</td></tr>
+    <tr><td>Edition</td><td>December 2026</td></tr>
+  </table></div>
+</section>
+<nav id="TOC"><h1>Index</h1>
+<ul>
+<li><a href="#introduction"><span class="t"><span class="toc-section-number">1</span> Introduction</span><span class="dots"></span><span class="pg">4</span></a>
+<ul>
+<li><a href="#what-the-project-is"><span class="t"><span class="toc-section-number">1.1</span> What the project is</span><span class="dots"></span><span class="pg">4</span></a></li>
+<li><a href="#how-to-read-this-guide"><span class="t"><span class="toc-section-number">1.2</span> How to read this guide</span><span class="dots"></span><span class="pg">4</span></a></li>
+<li><a href="#the-project-at-a-glance"><span class="t"><span class="toc-section-number">1.3</span> The project at a glance</span><span class="dots"></span><span class="pg">5</span></a></li>
+</ul></li>
+<li><a href="#setup"><span class="t"><span class="toc-section-number">2</span> Setup</span><span class="dots"></span><span class="pg">8</span></a>
+<ul>
+<li><a href="#prerequisites"><span class="t"><span class="toc-section-number">2.1</span> Prerequisites</span><span class="dots"></span><span class="pg">8</span></a></li>
+<li><a href="#install-mysql-8"><span class="t"><span class="toc-section-number">2.2</span> Install MySQL 8</span><span class="dots"></span><span class="pg">8</span></a></li>
+<li><a href="#install-the-sql-notebook-extension"><span class="t"><span class="toc-section-number">2.3</span> Install the SQL Notebook extension</span><span class="dots"></span><span class="pg">9</span></a></li>
+<li><a href="#create-a-database-connection"><span class="t"><span class="toc-section-number">2.4</span> Create a database connection</span><span class="dots"></span><span class="pg">9</span></a></li>
+<li><a href="#create-the-database"><span class="t"><span class="toc-section-number">2.5</span> Create the database</span><span class="dots"></span><span class="pg">10</span></a></li>
+<li><a href="#open-a-notebook"><span class="t"><span class="toc-section-number">2.6</span> Open a notebook</span><span class="dots"></span><span class="pg">10</span></a></li>
+</ul></li>
+<li><a href="#running-the-notebooks"><span class="t"><span class="toc-section-number">3</span> Running the notebooks</span><span class="dots"></span><span class="pg">11</span></a>
+<ul>
+<li><a href="#how-the-.sql-files-are-structured"><span class="t"><span class="toc-section-number">3.1</span> How the .sql files are structured</span><span class="dots"></span><span class="pg">11</span></a></li>
+</ul></li>
+<li><a href="#load-order"><span class="t"><span class="toc-section-number">4</span> Load order</span><span class="dots"></span><span class="pg">13</span></a></li>
+<li><a href="#the-schema-at-a-glance"><span class="t"><span class="toc-section-number">5</span> The schema at a glance</span><span class="dots"></span><span class="pg">14</span></a>
+<ul>
+<li><a href="#cardinalities"><span class="t"><span class="toc-section-number">5.1</span> Cardinalities</span><span class="dots"></span><span class="pg">14</span></a></li>
+<li><a href="#full-erd"><span class="t"><span class="toc-section-number">5.2</span> Full ERD</span><span class="dots"></span><span class="pg">15</span></a></li>
+</ul></li>
+<li><a href="#users"><span class="t"><span class="toc-section-number">6</span> Users</span><span class="dots"></span><span class="pg">17</span></a>
+<ul>
+<li><a href="#relationships"><span class="t"><span class="toc-section-number">6.1</span> Relationships</span><span class="dots"></span><span class="pg">17</span></a></li>
+<li><a href="#what-this-notebook-covers"><span class="t"><span class="toc-section-number">6.2</span> What this notebook covers</span><span class="dots"></span><span class="pg">17</span></a></li>
+<li><a href="#the-users-table"><span class="t"><span class="toc-section-number">6.3</span> The <code>users</code> table</span><span class="dots"></span><span class="pg">18</span></a></li>
+<li><a href="#query-by-query-walkthrough"><span class="t"><span class="toc-section-number">6.4</span> Query-by-query walkthrough</span><span class="dots"></span><span class="pg">19</span></a></li>
+<li><a href="#complete-table-definition"><span class="t"><span class="toc-section-number">6.5</span> Complete table definition</span><span class="dots"></span><span class="pg">21</span></a></li>
+</ul></li>
+<li><a href="#products"><span class="t"><span class="toc-section-number">7</span> Products</span><span class="dots"></span><span class="pg">23</span></a>
+<ul>
+<li><a href="#relationships-1"><span class="t"><span class="toc-section-number">7.1</span> Relationships</span><span class="dots"></span><span class="pg">23</span></a></li>
+<li><a href="#what-this-notebook-covers-1"><span class="t"><span class="toc-section-number">7.2</span> What this notebook covers</span><span class="dots"></span><span class="pg">23</span></a></li>
+<li><a href="#the-products-table"><span class="t"><span class="toc-section-number">7.3</span> The <code>products</code> table</span><span class="dots"></span><span class="pg">24</span></a></li>
+<li><a href="#query-by-query-walkthrough-1"><span class="t"><span class="toc-section-number">7.4</span> Query-by-query walkthrough</span><span class="dots"></span><span class="pg">25</span></a></li>
+<li><a href="#complete-table-definition-1"><span class="t"><span class="toc-section-number">7.5</span> Complete table definition</span><span class="dots"></span><span class="pg">29</span></a></li>
+</ul></li>
+<li><a href="#carts-and-cart-items"><span class="t"><span class="toc-section-number">8</span> Carts and Cart Items</span><span class="dots"></span><span class="pg">31</span></a>
+<ul>
+<li><a href="#relationships-2"><span class="t"><span class="toc-section-number">8.1</span> Relationships</span><span class="dots"></span><span class="pg">31</span></a></li>
+<li><a href="#what-this-notebook-covers-2"><span class="t"><span class="toc-section-number">8.2</span> What this notebook covers</span><span class="dots"></span><span class="pg">31</span></a></li>
+<li><a href="#the-tables"><span class="t"><span class="toc-section-number">8.3</span> The tables</span><span class="dots"></span><span class="pg">32</span></a></li>
+<li><a href="#query-by-query-walkthrough-2"><span class="t"><span class="toc-section-number">8.4</span> Query-by-query walkthrough</span><span class="dots"></span><span class="pg">32</span></a></li>
+<li><a href="#complete-table-definition-2"><span class="t"><span class="toc-section-number">8.5</span> Complete table definition</span><span class="dots"></span><span class="pg">35</span></a></li>
+</ul></li>
+<li><a href="#orders-and-order-items"><span class="t"><span class="toc-section-number">9</span> Orders and Order Items</span><span class="dots"></span><span class="pg">37</span></a>
+<ul>
+<li><a href="#relationships-3"><span class="t"><span class="toc-section-number">9.1</span> Relationships</span><span class="dots"></span><span class="pg">37</span></a></li>
+<li><a href="#what-this-notebook-covers-3"><span class="t"><span class="toc-section-number">9.2</span> What this notebook covers</span><span class="dots"></span><span class="pg">37</span></a></li>
+<li><a href="#the-tables-1"><span class="t"><span class="toc-section-number">9.3</span> The tables</span><span class="dots"></span><span class="pg">38</span></a></li>
+<li><a href="#query-by-query-walkthrough-3"><span class="t"><span class="toc-section-number">9.4</span> Query-by-query walkthrough</span><span class="dots"></span><span class="pg">39</span></a></li>
+<li><a href="#complete-table-definition-3"><span class="t"><span class="toc-section-number">9.5</span> Complete table definition</span><span class="dots"></span><span class="pg">41</span></a></li>
+</ul></li>
+<li><a href="#warehouses"><span class="t"><span class="toc-section-number">10</span> Warehouses</span><span class="dots"></span><span class="pg">44</span></a>
+<ul>
+<li><a href="#relationships-4"><span class="t"><span class="toc-section-number">10.1</span> Relationships</span><span class="dots"></span><span class="pg">44</span></a></li>
+</ul></li>
+<li><a href="#inventory"><span class="t"><span class="toc-section-number">11</span> Inventory</span><span class="dots"></span><span class="pg">46</span></a>
+<ul>
+<li><a href="#relationships-5"><span class="t"><span class="toc-section-number">11.1</span> Relationships</span><span class="dots"></span><span class="pg">46</span></a></li>
+<li><a href="#what-this-notebook-covers-4"><span class="t"><span class="toc-section-number">11.2</span> What this notebook covers</span><span class="dots"></span><span class="pg">46</span></a></li>
+<li><a href="#the-inventory-table"><span class="t"><span class="toc-section-number">11.3</span> The <code>inventory</code> table</span><span class="dots"></span><span class="pg">47</span></a></li>
+<li><a href="#query-by-query-walkthrough-4"><span class="t"><span class="toc-section-number">11.4</span> Query-by-query walkthrough</span><span class="dots"></span><span class="pg">47</span></a></li>
+<li><a href="#complete-table-definition-4"><span class="t"><span class="toc-section-number">11.5</span> Complete table definition</span><span class="dots"></span><span class="pg">48</span></a></li>
+</ul></li>
+<li><a href="#wishlists"><span class="t"><span class="toc-section-number">12</span> Wishlists</span><span class="dots"></span><span class="pg">50</span></a>
+<ul>
+<li><a href="#relationships-6"><span class="t"><span class="toc-section-number">12.1</span> Relationships</span><span class="dots"></span><span class="pg">50</span></a></li>
+<li><a href="#what-this-notebook-covers-5"><span class="t"><span class="toc-section-number">12.2</span> What this notebook covers</span><span class="dots"></span><span class="pg">50</span></a></li>
+<li><a href="#the-wishlists-table"><span class="t"><span class="toc-section-number">12.3</span> The <code>wishlists</code> table</span><span class="dots"></span><span class="pg">50</span></a></li>
+<li><a href="#query-by-query-walkthrough-5"><span class="t"><span class="toc-section-number">12.4</span> Query-by-query walkthrough</span><span class="dots"></span><span class="pg">51</span></a></li>
+<li><a href="#complete-table-definition-5"><span class="t"><span class="toc-section-number">12.5</span> Complete table definition</span><span class="dots"></span><span class="pg">52</span></a></li>
+</ul></li>
+<li><a href="#indexes-notebook"><span class="t"><span class="toc-section-number">13</span> Indexes notebook</span><span class="dots"></span><span class="pg">53</span></a>
+<ul>
+<li><a href="#what-this-notebook-covers-6"><span class="t"><span class="toc-section-number">13.1</span> What this notebook covers</span><span class="dots"></span><span class="pg">53</span></a></li>
+<li><a href="#query-by-query-walkthrough-6"><span class="t"><span class="toc-section-number">13.2</span> Query-by-query walkthrough</span><span class="dots"></span><span class="pg">53</span></a></li>
+</ul></li>
+<li><a href="#sample-queries"><span class="t"><span class="toc-section-number">14</span> Sample queries</span><span class="dots"></span><span class="pg">56</span></a></li>
+<li><a href="#resetting-and-troubleshooting"><span class="t"><span class="toc-section-number">15</span> Resetting and troubleshooting</span><span class="dots"></span><span class="pg">59</span></a>
+<ul>
+<li><a href="#resetting-the-database"><span class="t"><span class="toc-section-number">15.1</span> Resetting the database</span><span class="dots"></span><span class="pg">59</span></a></li>
+<li><a href="#troubleshooting"><span class="t"><span class="toc-section-number">15.2</span> Troubleshooting</span><span class="dots"></span><span class="pg">59</span></a></li>
+</ul></li>
+<li><a href="#glossary"><span class="t"><span class="toc-section-number">16</span> Glossary</span><span class="dots"></span><span class="pg">61</span></a></li>
+</ul>
+</nav>
+<h1 data-number="1" id="introduction"><span class="header-section-number">1</span> Introduction</h1>
+<p class="lead">
+This guide walks through the whole MySQL e-commerce project from an empty server to a working database with 9 tables, about 4,000 rows of seed data, and around 200 practice queries.
+</p>
+<h2 data-number="1.1" id="what-the-project-is"><span class="header-section-number">1.1</span> What the project is</h2>
+<p>The project models the tables almost every online store needs: <strong>users</strong>, <strong>products</strong>, <strong>carts</strong> and their items, <strong>orders</strong> and their items, <strong>warehouses</strong>, <strong>inventory</strong> and <strong>wishlists</strong>. It is written in MySQL 8 and uses UUID primary keys, foreign keys with explicit delete rules, <code>ENUM</code> status columns, generated columns, <code>CHECK</code> constraints, <code>JSON</code> columns, indexes, views and transactions.</p>
+<p>Every table has its own folder with:</p>
+<ul>
+<li>a <strong>notebook</strong>, <code>&lt;Name&gt;.sql</code>, that you open in VS Code with the SQL Notebook extension and run one cell at a time;</li>
+<li>a <strong>README.md</strong> that explains each query in the notebook by its <code>-- Q&lt;n&gt;</code> number.</li>
+</ul>
+<p>This guide collects all of that into one document.</p>
+<h2 data-number="1.2" id="how-to-read-this-guide"><span class="header-section-number">1.2</span> How to read this guide</h2>
+<ol type="1">
+<li><strong>Setup</strong> and <strong>Running the notebooks</strong> get MySQL and VS Code ready.</li>
+<li><strong>Load order</strong> shows which notebook to run first, because foreign keys need their parent table.</li>
+<li><strong>The schema at a glance</strong> shows how the tables connect.</li>
+<li><strong>One chapter per table</strong> follows, each on a new page. It covers what the table is for, its relationships, its columns, a query-by-query walkthrough of its notebook, and its complete <code>CREATE TABLE</code> statement.</li>
+<li>The last chapters cover the <strong>index notebook</strong>, <strong>sample queries</strong>, <strong>resetting</strong>, <strong>troubleshooting</strong> and a <strong>glossary</strong>.</li>
+</ol>
+<h2 data-number="1.3" id="the-project-at-a-glance"><span class="header-section-number">1.3</span> The project at a glance</h2>
+<p>Each table lives in its own folder with its notebook (<code>&lt;Name&gt;.sql</code>) and a <code>README.md</code> that explains <strong>every query</strong> in that notebook (the <code>-- Q&lt;n&gt;</code> tag in each cell matches the numbering in the README):</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Folder</th>
+<th>Queries</th>
+<th>Creates</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UsersTable</td>
+<td>20</td>
+<td><code>users</code> (200 rows)</td>
+<td>Database setup, UUID keys, ENUMs, <code>LIKE</code>, <code>AND</code>/<code>OR</code>/<code>NOT</code>, <code>UPDATE</code></td>
+</tr>
+<tr class="even">
+<td>ProductTable</td>
+<td>54</td>
+<td><code>products</code> (500 rows)</td>
+<td>Vendor FK, composite index, <code>EXPLAIN</code>, aggregates, subqueries, views, <code>ROLLBACK</code>, <code>INNER JOIN</code></td>
+</tr>
+<tr class="odd">
+<td>CartTable</td>
+<td>50</td>
+<td><code>carts</code> (520), <code>cart_<wbr>items</code> (1,240)</td>
+<td>Generated columns, one-active-cart rule, <code>ALTER TABLE .<wbr>.<wbr>. ADD CONSTRAINT</code>, FK audit via <code>information_<wbr>schema</code></td>
+</tr>
+<tr class="even">
+<td>OrderTable</td>
+<td>21</td>
+<td><code>orders</code>, <code>order_<wbr>items</code></td>
+<td><code>JSON</code>, <code>CHECK</code>, window <code>SUM(<wbr>) OVER (<wbr>)</code>, <code>LEFT</code>/<code>INNER JOIN</code>, <code>AVG</code></td>
+</tr>
+<tr class="odd">
+<td>WarehouseTable</td>
+<td>0</td>
+<td>(placeholder)</td>
+<td>Minimal <code>warehouses</code> table that inventory needs</td>
+</tr>
+<tr class="even">
+<td>InventoryTable</td>
+<td>28</td>
+<td><code>inventory</code> (1,075 rows)</td>
+<td>M:N bridge carrying stock, signed generated column</td>
+</tr>
+<tr class="odd">
+<td>WishlistTable</td>
+<td>17</td>
+<td><code>wishlists</code> (516 rows)</td>
+<td>M:N bridge with extra link data</td>
+</tr>
+<tr class="even">
+<td>index</td>
+<td>14</td>
+<td>2 indexes on <code>users</code></td>
+<td><code>SHOW INDEX</code>, <code>EXPLAIN ANALYZE</code>, <code>CREATE INDEX</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code>MySql Ecommerce Project/
+├── UsersTable/
+│   ├── UsersTable.sql          # open with SQL Notebook
+│   └── README.md               # query-by-query explanation
+├── ProductTable/ ... WishlistTable/, index/   # same layout
+├── docs/
+│   ├── Ecommerce-Database-Guide.pdf   # complete project guide (also .html / .md)
+│   ├── build-guide.py          # rebuilds the guide: python docs/build-guide.py
+│   ├── ERD.mmd                 # full-schema ERD, Mermaid source (every column)
+│   ├── ERD.svg                 # rendered diagram (zoomable)
+│   ├── ERD.png                 # rendered diagram (image)
+│   └── ERD-overview.mmd/.svg   # relationships-only diagram
+└── README.md</code></pre>
+<p>To rebuild the guide after changing a notebook or README (needs <code>pandoc</code> and Google Chrome): <code>python docs/build-guide.py</code>.</p>
+<p>Each table uses <code>CHAR(36)</code> UUIDs as primary keys, soft-delete columns where appropriate, ENUMs for fixed-value status fields, and foreign-key constraints with explicit <code>ON DELETE</code> behavior.</p>
+<p>These notebooks were originally written in the MySQL Shell for VS Code format (<code>.mysql-notebook</code>) and converted to <code>.sql</code>. Row counts and errors quoted as “the saved run” in the folder READMEs come from those original runs. The old files, with their saved results, are still in the git history (commit <code>0f59f6c</code> and earlier). The conversion:</p>
+<ul>
+<li>dropped the MySQL Shell <code>\about</code> cells (they are not SQL);</li>
+<li>split multi-statement cells (<code>START TRANSACTION; INSERT ...; COMMIT;</code>) into one statement per cell;</li>
+<li>added the missing <code>;</code> to three statements (CartTable Q6, index Q9 and Q10);</li>
+<li>kept the <code>cart_items</code> seed once. The original CartTable had a second cell that re-ran exactly the same inserts.</li>
+</ul>
+<h1 data-number="2" id="setup"><span class="header-section-number">2</span> Setup</h1>
+<h2 data-number="2.1" id="prerequisites"><span class="header-section-number">2.1</span> Prerequisites</h2>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 36%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Purpose</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MySQL Server 8.0+</strong></td>
+<td>The database engine. The schema uses <code>GENERATED ALWAYS AS .<wbr>.<wbr>. STORED</code>, <code>CHECK</code> constraints, <code>JSON</code> columns and <code>DEFAULT (<wbr>UUID(<wbr>))</code>, which all need 8.0+</td>
+<td>https://dev.mysql.com/downloads/mysql/</td>
+</tr>
+<tr class="even">
+<td><strong>VS Code</strong></td>
+<td>Editor</td>
+<td>https://code.visualstudio.com/</td>
+</tr>
+<tr class="odd">
+<td><strong>SQL Notebook</strong> extension (by <code>cmoog</code>)</td>
+<td>Opens <code>.<wbr>sql</code> files as notebooks and runs each cell</td>
+<td>VS Code Marketplace</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Why MySQL 8 specifically: tables use <code>JSON</code> (<code>orders.shipping_address</code>), stored generated columns (<code>cart_items.line_total</code>, <code>inventory.quantity_available</code>, <code>carts.is_active_cart</code>) and <code>CHECK</code> constraints, none of which work reliably on MySQL 5.7 or earlier.</p>
+</blockquote>
+<h2 data-number="2.2" id="install-mysql-8"><span class="header-section-number">2.2</span> Install MySQL 8</h2>
+<ul>
+<li><strong>Windows:</strong> download the MySQL Installer from <a href="https://dev.mysql.com/downloads/installer/" class="uri">https://dev.mysql.com/downloads/installer/</a> and pick “Server”. Set a root password you will remember.</li>
+<li><strong>macOS:</strong> <code>brew install mysql</code> then <code>brew services start mysql</code>.</li>
+<li><strong>Linux:</strong> <code>sudo apt install mysql-server</code> (Debian/Ubuntu) or equivalent.</li>
+</ul>
+<p>Verify the server is up:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mysql</span> <span class="at">--version</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mysql</span> <span class="at">-u</span> root <span class="at">-p</span> <span class="at">-e</span> <span class="st">&quot;SELECT VERSION();&quot;</span></span></code></pre></div>
+<p>You should see <code>8.0.x</code> or <code>8.4.x</code>.</p>
+<h2 data-number="2.3" id="install-the-sql-notebook-extension"><span class="header-section-number">2.3</span> Install the SQL Notebook extension</h2>
+<ol type="1">
+<li>Open VS Code.</li>
+<li>Open the <strong>Extensions</strong> sidebar (<code>Ctrl+Shift+X</code>).</li>
+<li>Search for <strong><code>SQL Notebook</code></strong> (publisher: <strong>cmoog</strong>, id <code>cmoog.sqlnotebook</code>).</li>
+<li>Click <strong>Install</strong>.</li>
+<li>A <strong>SQL NOTEBOOK</strong> panel appears in the Explorer sidebar. That’s where you manage connections.</li>
+</ol>
+<h2 data-number="2.4" id="create-a-database-connection"><span class="header-section-number">2.4</span> Create a database connection</h2>
+<ol type="1">
+<li><p>In the <strong>SQL NOTEBOOK</strong> panel, click <strong>+</strong> (<em>New SQL Connection</em>).</p></li>
+<li><p>Fill in the form:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Display name</td>
+<td><code>Local MySQL</code> (any label)</td>
+</tr>
+<tr class="even">
+<td>Database driver</td>
+<td><code>mysql</code></td>
+</tr>
+<tr class="odd">
+<td>Host</td>
+<td><code>localhost</code></td>
+</tr>
+<tr class="even">
+<td>Port</td>
+<td><code>3306</code></td>
+</tr>
+<tr class="odd">
+<td>User</td>
+<td><code>root</code></td>
+</tr>
+<tr class="even">
+<td>Password</td>
+<td>your root password</td>
+</tr>
+<tr class="odd">
+<td>Database</td>
+<td><code>ecommerce</code> (leave empty the very first time, before UsersTable Q1 creates it)</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>Click <strong>Create</strong>, then click the new connection in the panel to <strong>connect</strong>.</p></li>
+</ol>
+<h2 data-number="2.5" id="create-the-database"><span class="header-section-number">2.5</span> Create the database</h2>
+<p>The first notebook (UsersTable, Q1) does this for you:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> Ecommerce;</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> ecommerce;</span></code></pre></div>
+<p>If you would rather pre-create it from the CLI:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> ecommerce</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">DEFAULT</span> <span class="dt">CHARACTER</span> <span class="kw">SET</span> utf8mb4</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">DEFAULT</span> COLLATE utf8mb4_0900_ai_ci;</span></code></pre></div>
+<h2 data-number="2.6" id="open-a-notebook"><span class="header-section-number">2.6</span> Open a notebook</h2>
+<ol type="1">
+<li><strong>File → Open Folder…</strong> and select the <code>MySql Ecommerce Project</code> folder.</li>
+<li>In the Explorer, right-click <strong><code>UsersTable/UsersTable.sql</code></strong>, then <strong>Open With…</strong>, then <strong>SQL Notebook</strong>. (A normal double-click opens it as a plain SQL text file, which is also fine for reading.)</li>
+<li>To always open <code>.sql</code> files as notebooks, choose <strong>Configure default editor for <code>'*.sql'</code>…</strong> in the same <em>Open With</em> menu.</li>
+</ol>
+<h1 data-number="3" id="running-the-notebooks"><span class="header-section-number">3</span> Running the notebooks</h1>
+<ul>
+<li>Each <strong>code cell holds exactly one query</strong>, so run them one at a time.</li>
+<li>Run a cell with the ▶ button to its left, or press <strong><code>Ctrl+Enter</code></strong>. <strong><code>Shift+Enter</code></strong> runs the cell and moves to the next one.</li>
+<li>The result table appears directly under the cell.</li>
+<li>The <strong>markdown cells</strong> (section headings) in between only organise the notebook; they don’t run.</li>
+<li>Run each notebook <strong>top to bottom</strong>, and the notebooks in the load order below.</li>
+<li>Seed blocks are wrapped in <code>START TRANSACTION</code> … <code>COMMIT</code> cells. Run the whole block; if an <code>INSERT</code> fails, run <code>ROLLBACK;</code> before trying again.</li>
+<li>Results are not saved into the <code>.sql</code> file. Only the SQL text is stored.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ctrl+Enter</code></td>
+<td>Run the current cell</td>
+</tr>
+<tr class="even">
+<td><code>Shift+Enter</code></td>
+<td>Run the current cell and select the next</td>
+</tr>
+<tr class="odd">
+<td><code>Ctrl+/</code></td>
+<td>Toggle a SQL line comment</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl+S</code></td>
+<td>Save the notebook (writes the <code>.<wbr>sql</code> file)</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="3.1" id="how-the-.sql-files-are-structured"><span class="header-section-number">3.1</span> How the .sql files are structured</h2>
+<p>SQL Notebook stores a notebook as an ordinary <code>.sql</code> file:</p>
+<ul>
+<li><strong>A blank line separates cells.</strong> Each query is written with no blank lines inside it, followed by one blank line.</li>
+<li><strong>Markdown cells</strong> are written as <code>/*markdown ... */</code> comments.</li>
+<li>Each code cell starts with a <code>-- Q&lt;n&gt;</code> comment that links it to the explanation in that folder’s README.</li>
+</ul>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">/*markdown</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">## Search users</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">*/</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">-- Q11</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> users <span class="kw">LIMIT</span> <span class="dv">20</span> OFFSET <span class="dv">0</span>;</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">-- Q12</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> users <span class="kw">WHERE</span> email<span class="op">=</span><span class="st">&#39;anika.wilson45@yahoo.com&#39;</span>;</span></code></pre></div>
+<p>Because the file is plain SQL, you can also run it with any other client (MySQL Workbench, <code>mysql -u root -p &lt; UsersTable/UsersTable.sql</code>, etc.).</p>
+<h1 data-number="4" id="load-order"><span class="header-section-number">4</span> Load order</h1>
+<p>Foreign keys force a strict order. The first time you set the database up, run the notebooks <strong>in this sequence</strong>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Run</th>
+<th>Creates</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>UsersTable (all)</td>
+<td><code>users</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>ProductTable (all)</td>
+<td><code>products</code></td>
+<td><code>users</code> (vendor FK)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>CartTable <strong>Q1–Q5</strong></td>
+<td><code>carts</code>, <code>cart_<wbr>items</code></td>
+<td><code>users</code>, <code>products</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>OrderTable (all)</td>
+<td><code>orders</code>, <code>order_<wbr>items</code></td>
+<td><code>users</code>, <code>products</code>, <code>carts</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>CartTable <strong>Q6 onwards</strong></td>
+<td>FK <code>carts → orders</code> + cart seed data</td>
+<td><code>orders</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>WarehouseTable</td>
+<td><code>warehouses</code> (placeholder, see its README)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>InventoryTable (all)</td>
+<td><code>inventory</code></td>
+<td><code>products</code>, <code>warehouses</code></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>WishlistTable (all)</td>
+<td><code>wishlists</code></td>
+<td><code>users</code>, <code>products</code></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>index (all)</td>
+<td>extra indexes on <code>users</code></td>
+<td><code>users</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>carts</code> and <code>orders</code> reference each other (<code>orders.cart_id</code> and <code>carts.converted_order_id</code>), which is why CartTable is split around OrderTable: create <code>carts</code> first, then <code>orders</code> (which points at carts), then add the <code>carts → orders</code> foreign key with <code>ALTER TABLE</code> (CartTable Q6).</p>
+<blockquote>
+<p>The <code>WarehouseTable</code> notebook is currently a placeholder. Create a minimal <code>warehouses</code> table (and the eight warehouse rows the inventory seed uses) before running the inventory notebook. See WarehouseTable/README.md.</p>
+<p>OrderTable has no seed data of its own. Its queries return empty results until you insert orders.</p>
+</blockquote>
+<h1 data-number="5" id="the-schema-at-a-glance"><span class="header-section-number">5</span> The schema at a glance</h1>
+<p>The diagram shows the nine tables and how they connect. Read <code>||--o{</code> as <strong>one to many</strong>: one user, many orders. Read <code>|o--o|</code> as <strong>zero-or-one to zero-or-one</strong>: a cart and the order it became are linked only after checkout.</p>
+<figure class="diagram">
+<img src="ERD-overview.svg" alt="Relationship overview">
+</figure>
+<h2 data-number="5.1" id="cardinalities"><span class="header-section-number">5.1</span> Cardinalities</h2>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 13%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parent → Child</th>
+<th>Type</th>
+<th>FK column</th>
+<th>On delete</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>users</code> → <code>products</code></td>
+<td>1 : N</td>
+<td><code>products.<wbr>vendor_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+<tr class="even">
+<td><code>users</code> → <code>carts</code></td>
+<td>1 : N (active = 1)</td>
+<td><code>carts.<wbr>user_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td><code>users</code> → <code>orders</code></td>
+<td>1 : N</td>
+<td><code>orders.<wbr>user_<wbr>id</code></td>
+<td><code>RESTRICT</code></td>
+</tr>
+<tr class="even">
+<td><code>users</code> → <code>wishlists</code></td>
+<td>1 : N</td>
+<td><code>wishlists.<wbr>user_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td><code>carts</code> → <code>cart_<wbr>items</code></td>
+<td>1 : N</td>
+<td><code>cart_<wbr>items.<wbr>cart_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="even">
+<td><code>carts</code> ↔︎ <code>orders</code></td>
+<td>0..1 : 0..1</td>
+<td><code>carts.<wbr>converted_<wbr>order_<wbr>id</code> / <code>orders.<wbr>cart_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+<tr class="odd">
+<td><code>orders</code> → <code>order_<wbr>items</code></td>
+<td>1 : N</td>
+<td><code>order_<wbr>items.<wbr>order_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="even">
+<td><code>products</code> → <code>cart_<wbr>items</code></td>
+<td>1 : N</td>
+<td><code>cart_<wbr>items.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td><code>products</code> → <code>order_<wbr>items</code></td>
+<td>1 : N</td>
+<td><code>order_<wbr>items.<wbr>product_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+<tr class="even">
+<td><code>products</code> → <code>wishlists</code></td>
+<td>1 : N</td>
+<td><code>wishlists.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td><code>products</code> → <code>inventory</code></td>
+<td>1 : N</td>
+<td><code>inventory.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="even">
+<td><code>warehouses</code> → <code>inventory</code></td>
+<td>1 : N</td>
+<td><code>inventory.<wbr>warehouse_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Implied many-to-many relationships (via the bridge tables above):</p>
+<ul>
+<li><code>users  M : N  products</code> via <code>wishlists</code></li>
+<li><code>users  M : N  products</code> via <code>cart_items</code> (carts in between)</li>
+<li><code>users  M : N  products</code> via <code>order_items</code> (orders in between)</li>
+<li><code>products  M : N  warehouses</code> via <code>inventory</code> (carries stock)</li>
+</ul>
+<h2 data-number="5.2" id="full-erd"><span class="header-section-number">5.2</span> Full ERD</h2>
+<p>The next page shows the full entity-relationship diagram with <strong>every column</strong> of every table. It is a vector image, so zoom in on the PDF to read it. The same diagram is in <code>docs/ERD.svg</code> and <code>docs/ERD.png</code>, and its source is <code>docs/ERD.mmd</code>.</p>
+<div class="full-erd">
+<img src="ERD.svg" alt="Full ERD with every column">
+</div>
+<h1 data-number="6" id="users"><span class="header-section-number">6</span> Users</h1>
+<p class="lead">
+Everyone who uses the store: customers, admins, vendors and support staff. Every other table points back here.
+</p>
+<h2 data-number="6.1" id="relationships"><span class="header-section-number">6.1</span> Relationships</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Link</th>
+<th>Foreign key</th>
+<th>On delete</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>users → products</td>
+<td><code>products.<wbr>vendor_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+<tr class="even">
+<td>users → carts</td>
+<td><code>carts.<wbr>user_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td>users → orders</td>
+<td><code>orders.<wbr>user_<wbr>id</code></td>
+<td><code>RESTRICT</code></td>
+</tr>
+<tr class="even">
+<td>users → wishlists</td>
+<td><code>wishlists.<wbr>user_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Notebook: <code>UsersTable.sql</code>. This is the <strong>first notebook to run</strong>. It creates the <code>ecommerce</code> database and the <code>users</code> table that every other table points at, seeds 200 users, then practices searching and updating them.</p>
+</blockquote>
+<h2 data-number="6.2" id="what-this-notebook-covers"><span class="header-section-number">6.2</span> What this notebook covers</h2>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Commands practiced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Navigation</td>
+<td><code>CREATE DATABASE</code>, <code>SHOW DATABASES</code>, <code>USE</code>, <code>SHOW TABLES</code>, <code>DESC</code></td>
+</tr>
+<tr class="even">
+<td>DDL</td>
+<td><code>CREATE TABLE</code> with UUID primary key, <code>ENUM</code>, unique keys, secondary indexes, soft-delete column</td>
+</tr>
+<tr class="odd">
+<td>DML</td>
+<td>Multi-row <code>INSERT</code>, <code>UPDATE .<wbr>.<wbr>. WHERE id = .<wbr>.<wbr>.</code></td>
+</tr>
+<tr class="even">
+<td>Filtering</td>
+<td><code>=</code>, <code>LIKE 'prefix%'</code>, <code>NOT LIKE</code>, <code>AND</code>, <code>OR</code>, <code>LIMIT .<wbr>.<wbr>. OFFSET</code></td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="6.3" id="the-users-table"><span class="header-section-number">6.3</span> The <code>users</code> table</h2>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column group</th>
+<th>Columns</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identity</td>
+<td><code>id CHAR(<wbr>36) DEFAULT (<wbr>UUID(<wbr>))</code></td>
+<td>UUID primary key, generated by MySQL if you leave it out</td>
+</tr>
+<tr class="even">
+<td>Login</td>
+<td><code>email</code>, <code>password_<wbr>hash</code>, <code>phone_<wbr>number</code></td>
+<td><code>email</code> and <code>phone_<wbr>number</code> are <code>UNIQUE</code></td>
+</tr>
+<tr class="odd">
+<td>Name</td>
+<td><code>first_<wbr>name</code>, <code>last_<wbr>name</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Account state</td>
+<td><code>role ENUM(<wbr>'customer',<wbr>'admin',<wbr>'vendor',<wbr>'support')</code>, <code>status ENUM(<wbr>'active',<wbr>'inactive',<wbr>'suspended',<wbr>'banned')</code>, <code>is_<wbr>email_<wbr>verified</code>, <code>is_<wbr>phone_<wbr>verified</code></td>
+<td><code>TINYINT(<wbr>1)</code> columns are booleans</td>
+</tr>
+<tr class="odd">
+<td>Auth / security</td>
+<td><code>email_<wbr>verification_<wbr>token</code>, <code>password_<wbr>reset_<wbr>token</code>, <code>password_<wbr>reset_<wbr>expires</code>, <code>two_<wbr>factor_<wbr>enabled</code>, <code>last_<wbr>login_<wbr>at</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Preferences</td>
+<td><code>avatar_<wbr>url</code>, <code>date_<wbr>of_<wbr>birth</code>, <code>preferred_<wbr>locale</code>, <code>currency</code>, <code>loyalty_<wbr>points</code>, <code>marketing_<wbr>opt_<wbr>in</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Timestamps</td>
+<td><code>created_<wbr>at</code>, <code>updated_<wbr>at</code> (auto-refreshes), <code>deleted_<wbr>at</code></td>
+<td><code>deleted_<wbr>at</code> = soft delete</td>
+</tr>
+</tbody>
+</table>
+<p>Indexes: <code>PRIMARY (id)</code>, <code>UNIQUE (email)</code>, <code>UNIQUE (phone_number)</code>, plus <code>idx_users_status</code>, <code>idx_users_role</code>, <code>idx_users_deleted_at</code>.</p>
+<h2 data-number="6.4" id="query-by-query-walkthrough"><span class="header-section-number">6.4</span> Query-by-query walkthrough</h2>
+<p>Every statement below is one cell in <code>UsersTable.sql</code>. The <code>-- Q&lt;n&gt;</code> comment at the top of each cell matches the number here.</p>
+<h3 data-number="6.4.1" id="create-the-database-1"><span class="header-section-number">6.4.1</span> Create the database</h3>
+<p><strong>Q1</strong> <code>CREATE DATABASE Ecommerce;</code> creates the schema. Database names are case-insensitive on Windows, so <code>USE ecommerce</code> in Q3 finds it. Running it a second time fails with <em>database exists</em>; skip it then.</p>
+<p><strong>Q2</strong> <code>SHOW DATABASES;</code> lists every schema on the server, so you can confirm <code>ecommerce</code> is there.</p>
+<p><strong>Q3</strong> <code>USE ecommerce;</code> makes it the default schema for every following cell.</p>
+<h3 data-number="6.4.2" id="create-the-users-table"><span class="header-section-number">6.4.2</span> Create the <code>users</code> table</h3>
+<p><strong>Q4</strong> <code>CREATE TABLE users (...)</code> builds the table described above. <code>DEFAULT (UUID())</code> (note the extra brackets) is an <em>expression default</em>, which needs MySQL 8.0.13+.</p>
+<p><strong>Q5</strong> <code>show TABLES;</code> shows <code>users</code> as the only table (saved run: 1 row).</p>
+<p><strong>Q6</strong> <code>DESC users;</code> lists the 24 columns with their types, nullability, keys and defaults.</p>
+<h3 data-number="6.4.3" id="seed-200-users"><span class="header-section-number">6.4.3</span> Seed 200 users</h3>
+<p><strong>Q7–Q10</strong> Four <code>INSERT INTO users (...) VALUES (...), (...), ...;</code> statements, 50 rows each, 200 users in total. Every row supplies its own UUID, so the ids are stable and the other notebooks can reference them.</p>
+<blockquote>
+<p>In the saved run this block failed with <code>Error 1062: Duplicate entry ... for key 'users.PRIMARY'</code> because the rows had already been inserted once. If you see that error, the data is already there; move on.</p>
+</blockquote>
+<h3 data-number="6.4.4" id="search-users"><span class="header-section-number">6.4.4</span> Search users</h3>
+<p><strong>Q11</strong> <code>SELECT * FROM users LIMIT 20 OFFSET 0;</code> shows the first page of 20 users.</p>
+<p><strong>Q12</strong> <code>WHERE email='anika.wilson45@yahoo.com'</code> is an exact match on a unique column, so at most one row comes back (saved run: 1 row). It uses the <code>uq_users_email</code> index.</p>
+<p><strong>Q13</strong> <code>WHERE email LIKE 'anika%'</code> finds every email that <em>starts with</em> <code>anika</code> (saved run: 3 rows). A prefix <code>LIKE</code> can still use the email index.</p>
+<p><strong>Q14</strong> <code>WHERE status='inactive' LIMIT 10 OFFSET 1</code> is the inactive users, skipping the first one. <code>OFFSET 1</code> means “start at the 2nd row”, not “page 1”.</p>
+<p><strong>Q15</strong> Same, for <code>status='active'</code>.</p>
+<p><strong>Q16</strong> <code>first_name='Yusuf' AND last_name='Sharma'</code>: both conditions must be true (saved run: 1 row).</p>
+<p><strong>Q17</strong> <code>first_name='Yusuf' OR last_name='Sharma'</code>: either condition is enough, so you get every Yusuf plus every Sharma (saved run: 5 rows).</p>
+<p><strong>Q18</strong> <code>first_name NOT LIKE 'yusuf%' AND last_name NOT LIKE 'Sharma%'</code> excludes both groups. <code>LIKE</code> is case-insensitive with the default collation, so <code>'yusuf%'</code> also excludes <code>Yusuf</code>.</p>
+<h3 data-number="6.4.5" id="update-a-user"><span class="header-section-number">6.4.5</span> Update a user</h3>
+<p><strong>Q19</strong> <code>UPDATE users SET phone_number='+919745527412' WHERE id='00d90783-...';</code> changes one user’s phone number. Always keep a <code>WHERE</code> on an <code>UPDATE</code>; without it every row changes.</p>
+<p><strong>Q20</strong> <code>SELECT * FROM users WHERE id='00d90783-...';</code> checks the result.</p>
+<blockquote>
+<p>In the saved run both Q19 and Q20 matched <strong>0 rows</strong>: no seeded user has that id. An <code>UPDATE</code> that matches nothing is not an error. It reports 0 rows affected, so check that count. To try it for real, copy an <code>id</code> from Q11 into both cells.</p>
+</blockquote>
+<h2 data-number="6.5" id="complete-table-definition"><span class="header-section-number">6.5</span> Complete table definition</h2>
+<p>Copied from <code>UsersTable/UsersTable.sql</code>.</p>
+<div class="sourceCode" id="cb6"><pre class="long sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> users (</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>              <span class="dt">CHAR</span>(<span class="dv">36</span>)        <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    email           <span class="dt">VARCHAR</span>(<span class="dv">255</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    password_hash   <span class="dt">VARCHAR</span>(<span class="dv">255</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    first_name      <span class="dt">VARCHAR</span>(<span class="dv">100</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    last_name       <span class="dt">VARCHAR</span>(<span class="dv">100</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    phone_number    <span class="dt">VARCHAR</span>(<span class="dv">20</span>)     <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Account state</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">role</span>            ENUM(<span class="st">&#39;customer&#39;</span>,<span class="st">&#39;admin&#39;</span>,<span class="st">&#39;vendor&#39;</span>,<span class="st">&#39;support&#39;</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;customer&#39;</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    status          ENUM(<span class="st">&#39;active&#39;</span>,<span class="st">&#39;inactive&#39;</span>,<span class="st">&#39;suspended&#39;</span>,<span class="st">&#39;banned&#39;</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;active&#39;</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    is_email_verified TINYINT(<span class="dv">1</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    is_phone_verified TINYINT(<span class="dv">1</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Auth / security</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    email_verification_token <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    password_reset_token     <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    password_reset_expires   DATETIME     <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    two_factor_enabled       TINYINT(<span class="dv">1</span>)   <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    last_login_at            DATETIME     <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Preferences / commerce</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    avatar_url       <span class="dt">VARCHAR</span>(<span class="dv">512</span>)   <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    date_of_birth    <span class="dt">DATE</span>           <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    preferred_locale <span class="dt">VARCHAR</span>(<span class="dv">10</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;en&#39;</span>,</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    currency         <span class="dt">CHAR</span>(<span class="dv">3</span>)        <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;INR&#39;</span>,</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    loyalty_points   <span class="dt">INT</span> UNSIGNED   <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    marketing_opt_in TINYINT(<span class="dv">1</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Timestamps + soft delete</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    created_at      DATETIME        <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    updated_at      DATETIME        <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span> <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    deleted_at      DATETIME        <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>),</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_users_email (email),</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_users_phone (phone_number),</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_users_status (status),</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_users_role (<span class="kw">role</span>),</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_users_deleted_at (deleted_at)</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h1 data-number="7" id="products"><span class="header-section-number">7</span> Products</h1>
+<p class="lead">
+The catalog: what is for sale, at what price, and which vendor sells it.
+</p>
+<h2 data-number="7.1" id="relationships-1"><span class="header-section-number">7.1</span> Relationships</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Link</th>
+<th>Foreign key</th>
+<th>On delete</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>users → products</td>
+<td><code>products.<wbr>vendor_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+<tr class="even">
+<td>products → cart_items</td>
+<td><code>cart_<wbr>items.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td>products → order_items</td>
+<td><code>order_<wbr>items.<wbr>product_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+<tr class="even">
+<td>products → wishlists</td>
+<td><code>wishlists.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td>products → inventory</td>
+<td><code>inventory.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Notebook: <code>ProductTable.sql</code>. Run it <strong>after</strong> UsersTable. It creates the product catalog with a foreign key to the vendor (a row in <code>users</code>), seeds 500 products, and then practices filters, a composite index, <code>EXPLAIN</code>, aggregates, subqueries, views, a rolled-back transaction and an <code>INNER JOIN</code>.</p>
+</blockquote>
+<h2 data-number="7.2" id="what-this-notebook-covers-1"><span class="header-section-number">7.2</span> What this notebook covers</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Syntax practiced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Table design</td>
+<td><code>DECIMAL(<wbr>10,<wbr>2)</code> money, <code>ENUM</code> status, <code>UNIQUE</code> sku/slug, <code>FOREIGN KEY .<wbr>.<wbr>. ON DELETE SET NULL ON UPDATE CASCADE</code></td>
+</tr>
+<tr class="even">
+<td>Seeding</td>
+<td><code>START TRANSACTION</code> + 10 multi-row <code>INSERT</code>s + <code>COMMIT</code></td>
+</tr>
+<tr class="odd">
+<td>Filtering and sorting</td>
+<td><code>WHERE</code>, <code>&gt;=</code>, <code>LIKE 'wo%'</code>, <code>ORDER BY .<wbr>.<wbr>. ASC/DESC</code>, <code>LIMIT .<wbr>.<wbr>. OFFSET</code></td>
+</tr>
+<tr class="even">
+<td>Indexes</td>
+<td><code>CREATE INDEX</code> (composite), <code>SHOW INDEX</code>, <code>EXPLAIN</code></td>
+</tr>
+<tr class="odd">
+<td>Aggregates</td>
+<td><code>COUNT</code>, <code>MAX</code>, <code>MIN</code>, <code>GROUP BY .<wbr>.<wbr>. HAVING</code></td>
+</tr>
+<tr class="even">
+<td>Subqueries</td>
+<td><code>WHERE price IN (<wbr>SELECT MAX(<wbr>price) .<wbr>.<wbr>.<wbr>)</code></td>
+</tr>
+<tr class="odd">
+<td>Views</td>
+<td><code>CREATE VIEW</code>, <code>ALTER VIEW</code>, <code>DROP VIEW</code></td>
+</tr>
+<tr class="even">
+<td>Transactions</td>
+<td><code>START TRANSACTION</code>, <code>UPDATE</code>, <code>ROLLBACK</code></td>
+</tr>
+<tr class="odd">
+<td>Joins</td>
+<td><code>products INNER JOIN users</code> on <code>vendor_<wbr>id</code></td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.3" id="the-products-table"><span class="header-section-number">7.3</span> The <code>products</code> table</h2>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 28%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td><code>CHAR(<wbr>36)</code> PK</td>
+<td>UUID</td>
+</tr>
+<tr class="even">
+<td><code>sku</code>, <code>slug</code></td>
+<td><code>VARCHAR</code></td>
+<td>Both <code>UNIQUE</code></td>
+</tr>
+<tr class="odd">
+<td><code>name</code>, <code>short_<wbr>description</code>, <code>description</code></td>
+<td><code>VARCHAR</code> / <code>TEXT</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>price</code>, <code>compare_<wbr>at_<wbr>price</code>, <code>cost_<wbr>price</code></td>
+<td><code>DECIMAL(<wbr>10,<wbr>2)</code></td>
+<td>Selling price, “was” price, internal cost</td>
+</tr>
+<tr class="odd">
+<td><code>currency</code></td>
+<td><code>CHAR(<wbr>3)</code></td>
+<td>Default <code>'USD'</code></td>
+</tr>
+<tr class="even">
+<td><code>stock_<wbr>quantity</code>, <code>low_<wbr>stock_<wbr>threshold</code>, <code>weight_<wbr>grams</code></td>
+<td><code>INT UNSIGNED</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>status</code></td>
+<td><code>ENUM(<wbr>'draft',<wbr>'active',<wbr>'inactive',<wbr>'out_<wbr>of_<wbr>stock',<wbr>'archived')</code></td>
+<td>Default <code>'draft'</code></td>
+</tr>
+<tr class="even">
+<td><code>is_<wbr>featured</code></td>
+<td><code>TINYINT(<wbr>1)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>category_<wbr>id</code></td>
+<td><code>CHAR(<wbr>36)</code></td>
+<td>Always <code>NULL</code> for now (no categories table yet)</td>
+</tr>
+<tr class="even">
+<td><code>vendor_<wbr>id</code></td>
+<td><code>CHAR(<wbr>36)</code> FK → <code>users(<wbr>id)</code></td>
+<td><code>ON DELETE SET NULL</code>: deleting a vendor keeps the product</td>
+</tr>
+<tr class="odd">
+<td><code>created_<wbr>at</code>, <code>updated_<wbr>at</code>, <code>deleted_<wbr>at</code></td>
+<td><code>TIMESTAMP</code></td>
+<td>Soft delete</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.4" id="query-by-query-walkthrough-1"><span class="header-section-number">7.4</span> Query-by-query walkthrough</h2>
+<p>Every statement below is one cell in <code>ProductTable.sql</code>. The <code>-- Q&lt;n&gt;</code> comment at the top of each cell matches the number here.</p>
+<h3 data-number="7.4.1" id="connect-and-look-around"><span class="header-section-number">7.4.1</span> Connect and look around</h3>
+<p><strong>Q1</strong> <code>USE ecommerce;</code> selects the schema.</p>
+<p><strong>Q2</strong> <code>SHOW TABLES;</code> lists the tables that already exist.</p>
+<p><strong>Q3</strong> <code>DESC users;</code> looks at <code>users</code> before referencing it, because the FK column <code>vendor_id</code> must have the same type as <code>users.id</code> (<code>CHAR(36)</code>).</p>
+<h3 data-number="7.4.2" id="create-the-products-table"><span class="header-section-number">7.4.2</span> Create the <code>products</code> table</h3>
+<p><strong>Q4</strong> <code>CREATE TABLE products (...)</code>. The FK <code>fk_products_vendor</code> only works because <code>users</code> already exists. Run this before UsersTable and you get <em>Failed to open the referenced table ‘users’</em>.</p>
+<p><strong>Q5</strong> <code>SHOW TABLES;</code> now shows <code>products</code> and <code>users</code>.</p>
+<p><strong>Q6</strong> <code>DESC products;</code> shows the 20 columns.</p>
+<h3 data-number="7.4.3" id="seed-500-products"><span class="header-section-number">7.4.3</span> Seed 500 products</h3>
+<p><strong>Q7</strong> <code>START TRANSACTION;</code> opens a transaction, so the 500 rows are saved all together or not at all. The comment lines above it come from the seed file: <code>vendor_id</code> points at real users with <code>role='vendor'</code>, and <code>category_id</code> is left <code>NULL</code>.</p>
+<p><strong>Q8–Q17</strong> Ten <code>INSERT INTO products (...) VALUES ...;</code> statements, 50 rows each (saved run: <code>50 rows affected</code> ×10).</p>
+<p><strong>Q18</strong> <code>COMMIT;</code> makes the inserts permanent and visible to other sessions.</p>
+<blockquote>
+<p>Run Q7 to Q18 as one block. If one <code>INSERT</code> fails, run <code>ROLLBACK;</code> and fix the problem before you start again.</p>
+</blockquote>
+<h3 data-number="7.4.4" id="browse-and-filter"><span class="header-section-number">7.4.4</span> Browse and filter</h3>
+<p><strong>Q19</strong> <code>SELECT * FROM products;</code> returns all 500 rows.</p>
+<p><strong>Q20</strong> <code>DESC products;</code> is the same as Q6.</p>
+<p><strong>Q21</strong> <code>ORDER BY name ASC LIMIT 20 OFFSET 0</code> is the first 20 products alphabetically.</p>
+<p><strong>Q22</strong> <code>WHERE status='draft' LIMIT 10</code> returns 10 draft products.</p>
+<p><strong>Q23</strong> Selecting only <code>id,name,status,slug,price,stock_quantity</code> (a projection) is lighter than <code>SELECT *</code> because the long <code>description</code> text is skipped.</p>
+<p><strong>Q24 / Q25</strong> The same projection filtered to <code>status='active'</code> and <code>status='inactive'</code>.</p>
+<p><strong>Q26</strong> <code>WHERE price &gt;= 80 ORDER BY name DESC LIMIT 100</code> filters, sorts Z→A and takes 100 rows.</p>
+<h3 data-number="7.4.5" id="composite-index-and-explain"><span class="header-section-number">7.4.5</span> Composite index and EXPLAIN</h3>
+<p><strong>Q27</strong> <code>CREATE INDEX idx_product_table ON products(name,slug,price,status);</code> creates <strong>one</strong> index over four columns. Column order matters: it helps queries that filter or sort on <code>name</code> first (the “leftmost prefix” rule).</p>
+<p><strong>Q28</strong> <code>SHOW INDEX FROM products;</code> lists every index, one row per indexed column (saved run: 11 rows, with the four rows of <code>idx_product_table</code> at <code>Seq_in_index</code> 1–4).</p>
+<p><strong>Q29</strong> <code>WHERE name LIKE 'wo%' ORDER BY name DESC LIMIT 30</code> finds products whose name starts with “wo” (saved run: 10 rows).</p>
+<p><strong>Q30</strong> <code>EXPLAIN</code> on Q29. Saved run: <code>type = range</code>, <code>key = idx_product_table</code>, <code>Extra = Using where; Backward index scan; Using index</code>. That means:</p>
+<ul>
+<li><strong>range</strong>: MySQL jumps to the <code>wo…</code> part of the index instead of reading the whole table.</li>
+<li><strong>Backward index scan</strong>: <code>ORDER BY name DESC</code> is served by reading the index in reverse, so no sort step is needed.</li>
+<li><strong>Using index</strong>: every selected column (<code>id</code>, <code>name</code>, <code>status</code>, <code>price</code>) is in the index (InnoDB secondary indexes also carry the primary key <code>id</code>), so the table rows are never read. This is a <em>covering index</em>.</li>
+</ul>
+<p><strong>Q31</strong> <code>DESC products;</code> shows <code>name</code> now marked <code>MUL</code> in the <code>Key</code> column.</p>
+<p><strong>Q32</strong> Q29 plus <code>vendor_id</code>. <code>vendor_id</code> is not in <code>idx_product_table</code>, so this version can no longer be covered by the index alone. Run <code>EXPLAIN</code> on it and compare.</p>
+<h3 data-number="7.4.6" id="aggregates-and-subqueries"><span class="header-section-number">7.4.6</span> Aggregates and subqueries</h3>
+<p><strong>Q33</strong> <code>SELECT COUNT(*) AS product_count</code> gives 500.</p>
+<p><strong>Q34</strong> <code>MAX(price)</code> gives 591.39.</p>
+<p><strong>Q35</strong> <code>MAX(weight_grams)</code> gives 7997. The alias still says <code>highest_price_product</code> (copy-paste leftover), so the column label is misleading.</p>
+<p><strong>Q36</strong> <code>WHERE price IN (SELECT MAX(price) FROM products)</code> uses a subquery to return the <strong>whole row</strong> of the most expensive product (Premium Earbuds). An aggregate alone cannot tell you which row it came from.</p>
+<p><strong>Q37</strong> <code>WHERE id IN ('...','...')</code> looks up two products by id (saved run: 2 rows).</p>
+<p><strong>Q38</strong> Same idea as Q36 for the heaviest product.</p>
+<p><strong>Q39</strong> <code>MIN(price)</code> gives 4.51.</p>
+<p><strong>Q40</strong> The cheapest product’s row (Annotated Notebook, 4.51).</p>
+<p><strong>Q41</strong> <code>GROUP BY status HAVING COUNT(*) &gt; 1</code> lists the statuses used by more than one product (saved run: all 5). <code>HAVING</code> filters groups; <code>WHERE</code> filters rows.</p>
+<p><strong>Q42</strong> Products whose status is in the list of statuses with more than 30 products.</p>
+<p><strong>Q43</strong> <code>WHERE name IN (SELECT name FROM products GROUP BY name HAVING name LIKE 'linen%')</code> returns the Linen products. It works, but <code>HAVING</code> is the wrong tool here: plain <code>WHERE name LIKE 'linen%'</code> gives the same rows without a subquery.</p>
+<h3 data-number="7.4.7" id="views"><span class="header-section-number">7.4.7</span> Views</h3>
+<p><strong>Q44</strong> <code>CREATE VIEW product_view AS SELECT * FROM products WHERE status IN ('draft','active');</code> saves the query under a name. A view stores no data, only the query.</p>
+<p><strong>Q45</strong> <code>SELECT * FROM product_view;</code> (saved run: 411 rows).</p>
+<p><strong>Q46</strong> <code>ALTER VIEW</code> replaces the definition with active/inactive products, <code>LIMIT 50</code>.</p>
+<p><strong>Q47</strong> The view now returns 50 rows.</p>
+<p><strong>Q48</strong> <code>DROP VIEW product_view;</code> removes the view. The products table is untouched.</p>
+<h3 data-number="7.4.8" id="transaction-with-rollback"><span class="header-section-number">7.4.8</span> Transaction with ROLLBACK</h3>
+<p><strong>Q49</strong> <code>START TRANSACTION;</code></p>
+<p><strong>Q50</strong> <code>UPDATE products SET status='draft';</code> has <strong>no <code>WHERE</code></strong>, so every product changes (saved run: 427 rows affected; the other 73 were already <code>draft</code>).</p>
+<p><strong>Q51</strong> <code>SELECT</code> shows every product as <code>draft</code>, but only inside this session.</p>
+<p><strong>Q52</strong> <code>ROLLBACK;</code> undoes Q50 completely. This is the safe way to try a risky change. Run Q49 to Q52 in order; if you skip Q49, the <code>UPDATE</code> is committed immediately.</p>
+<h3 data-number="7.4.9" id="join-products-to-their-vendors"><span class="header-section-number">7.4.9</span> Join products to their vendors</h3>
+<p><strong>Q53</strong> The first 10 products with their <code>vendor_id</code>.</p>
+<p><strong>Q54</strong> <code>products AS p INNER JOIN users AS u ON p.vendor_id = u.id</code> adds each vendor’s name and email next to the product (saved run: 50 rows). <code>INNER JOIN</code> drops products whose <code>vendor_id</code> is <code>NULL</code>. Selecting <code>u.password_hash</code> here is only for practice; never return it in a real API.</p>
+<h2 data-number="7.5" id="complete-table-definition-1"><span class="header-section-number">7.5</span> Complete table definition</h2>
+<p>Copied from <code>ProductTable/ProductTable.sql</code>.</p>
+<div class="sourceCode" id="cb7"><pre class="long sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> products (</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>                   <span class="dt">CHAR</span>(<span class="dv">36</span>)       <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    sku                  <span class="dt">VARCHAR</span>(<span class="dv">64</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    name                 <span class="dt">VARCHAR</span>(<span class="dv">255</span>)   <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    slug                 <span class="dt">VARCHAR</span>(<span class="dv">280</span>)   <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    short_description    <span class="dt">VARCHAR</span>(<span class="dv">500</span>)   <span class="kw">NULL</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    description          TEXT           <span class="kw">NULL</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    price                <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    compare_at_price     <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>)  <span class="kw">NULL</span>,          <span class="co">-- &quot;was&quot; price for showing discounts</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    cost_price           <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>)  <span class="kw">NULL</span>,          <span class="co">-- internal margin tracking</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    currency             <span class="dt">CHAR</span>(<span class="dv">3</span>)        <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;USD&#39;</span>,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    stock_quantity       <span class="dt">INT</span> UNSIGNED   <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    low_stock_threshold  <span class="dt">INT</span> UNSIGNED   <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">5</span>,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    weight_grams         <span class="dt">INT</span> UNSIGNED   <span class="kw">NULL</span>,          <span class="co">-- for shipping calc</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    status               ENUM(<span class="st">&#39;draft&#39;</span>,<span class="st">&#39;active&#39;</span>,<span class="st">&#39;inactive&#39;</span>,<span class="st">&#39;out_of_stock&#39;</span>,<span class="st">&#39;archived&#39;</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;draft&#39;</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    is_featured          TINYINT(<span class="dv">1</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    category_id          <span class="dt">CHAR</span>(<span class="dv">36</span>)       <span class="kw">NULL</span>,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    vendor_id            <span class="dt">CHAR</span>(<span class="dv">36</span>)       <span class="kw">NULL</span>,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    created_at           <span class="dt">TIMESTAMP</span>      <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    updated_at           <span class="dt">TIMESTAMP</span>      <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span> <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    deleted_at           <span class="dt">TIMESTAMP</span>      <span class="kw">NULL</span>,          <span class="co">-- soft delete</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>),</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_products_sku  (sku),</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_products_slug (slug),</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_products_status   (status),</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_products_featured (is_featured),</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_products_category (category_id),</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_products_vendor   (vendor_id),</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_products_vendor <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (vendor_id) <span class="kw">REFERENCES</span> users(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">SET</span> <span class="kw">NULL</span> <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="kw">CASCADE</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h1 data-number="8" id="carts-and-cart-items"><span class="header-section-number">8</span> Carts and Cart Items</h1>
+<p class="lead">
+A shopping cart per user, with one row per product in it. A user can have only one active cart.
+</p>
+<h2 data-number="8.1" id="relationships-2"><span class="header-section-number">8.1</span> Relationships</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Link</th>
+<th>Foreign key</th>
+<th>On delete</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>users → carts</td>
+<td><code>carts.<wbr>user_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="even">
+<td>carts → cart_items</td>
+<td><code>cart_<wbr>items.<wbr>cart_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td>products → cart_items</td>
+<td><code>cart_<wbr>items.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="even">
+<td>carts ↔︎ orders</td>
+<td><code>carts.<wbr>converted_<wbr>order_<wbr>id / orders.<wbr>cart_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Notebook: <code>CartTable.sql</code>. It creates <code>carts</code> and <code>cart_items</code>, links carts to the order they turned into, lists every foreign key in the schema, then seeds 520 carts and 1,240 cart items.</p>
+</blockquote>
+<blockquote>
+<p><strong>Load order:</strong> <code>carts</code> and <code>orders</code> point at each other. Run <strong>Q1–Q5</strong> here, then OrderTable Q1–Q4 (which needs <code>carts</code>), then come back for <strong>Q6</strong> onwards (which needs <code>orders</code>). See the main README.</p>
+</blockquote>
+<h2 data-number="8.2" id="what-this-notebook-covers-2"><span class="header-section-number">8.2</span> What this notebook covers</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Syntax practiced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Generated columns</td>
+<td><code>GENERATED ALWAYS AS (<wbr>.<wbr>.<wbr>.<wbr>) STORED</code></td>
+</tr>
+<tr class="even">
+<td>“One active cart per user”</td>
+<td>A unique key over a generated column that is <code>NULL</code> for non-active carts</td>
+</tr>
+<tr class="odd">
+<td>Constraints</td>
+<td><code>CHECK (<wbr>quantity &gt; 0)</code>, composite <code>UNIQUE (<wbr>cart_<wbr>id, product_<wbr>id)</code></td>
+</tr>
+<tr class="even">
+<td>Adding a FK later</td>
+<td><code>ALTER TABLE .<wbr>.<wbr>. ADD CONSTRAINT .<wbr>.<wbr>. FOREIGN KEY</code></td>
+</tr>
+<tr class="odd">
+<td>Schema introspection</td>
+<td><code>information_<wbr>schema.<wbr>KEY_<wbr>COLUMN_<wbr>USAGE</code> joined to <code>REFERENTIAL_<wbr>CONSTRAINTS</code></td>
+</tr>
+<tr class="even">
+<td>Seeding</td>
+<td><code>START TRANSACTION</code> + 36 multi-row <code>INSERT</code>s + <code>COMMIT</code></td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="8.3" id="the-tables"><span class="header-section-number">8.3</span> The tables</h2>
+<p><strong><code>carts</code></strong>: <code>id</code>, <code>user_id</code> → <code>users</code> (<code>CASCADE</code>), <code>status ENUM('active','converted','abandoned','merged')</code>, <code>currency</code>, <code>converted_order_id</code> → <code>orders</code> (<code>SET NULL</code>, added in Q6), timestamps, and:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>is_active_cart TINYINT <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    (<span class="cf">CASE</span> <span class="cf">WHEN</span> status <span class="op">=</span> <span class="st">&#39;active&#39;</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="kw">NULL</span> <span class="cf">END</span>) STORED,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_user_active_cart (user_id, is_active_cart)</span></code></pre></div>
+<p>A unique index allows any number of <code>NULL</code>s, so a user can have many abandoned, converted or merged carts (<code>NULL</code>) but only <strong>one</strong> active cart (<code>1</code>).</p>
+<p><strong><code>cart_items</code></strong>: <code>cart_id</code> → <code>carts</code> (<code>CASCADE</code>), <code>product_id</code> → <code>products</code> (<code>CASCADE</code>), <code>quantity</code> (<code>CHECK &gt; 0</code>), <code>unit_price</code> (the price when the item was added), and <code>line_total = unit_price * quantity</code> (generated). <code>UNIQUE (cart_id, product_id)</code> means adding the same product again should raise <code>quantity</code>, not add a second row.</p>
+<h2 data-number="8.4" id="query-by-query-walkthrough-2"><span class="header-section-number">8.4</span> Query-by-query walkthrough</h2>
+<p>Every statement below is one cell in <code>CartTable.sql</code>. The <code>-- Q&lt;n&gt;</code> comment at the top of each cell matches the number here.</p>
+<h3 data-number="8.4.1" id="create-carts-and-cart_items"><span class="header-section-number">8.4.1</span> Create <code>carts</code> and <code>cart_items</code></h3>
+<p><strong>Q1</strong> <code>use ecommerce;</code></p>
+<p><strong>Q2</strong> <code>CREATE TABLE carts (...)</code>. It needs <code>users</code>.</p>
+<p><strong>Q3</strong> <code>CREATE TABLE cart_items (...)</code>. It needs <code>carts</code> and <code>products</code>.</p>
+<p><strong>Q4 / Q5</strong> <code>SHOW TABLES;</code> twice (the same check run again).</p>
+<h3 data-number="8.4.2" id="link-carts-to-orders-and-list-every-foreign-key"><span class="header-section-number">8.4.2</span> Link carts to orders and list every foreign key</h3>
+<p><strong>Q6</strong> <code>ALTER TABLE carts ADD CONSTRAINT fk_carts_order FOREIGN KEY (converted_order_id) REFERENCES orders (id) ON DELETE SET NULL;</code> The FK is added afterwards because <code>orders</code> must exist first, and <code>orders</code> itself needs <code>carts</code>. Creating one table, then the other, then adding the second link is the standard way out of a circular reference.</p>
+<blockquote>
+<p>The original notebook cell had no <code>;</code> at the end. One was added in the conversion so the file also runs in plain <code>mysql</code>.</p>
+</blockquote>
+<p><strong>Q7</strong> <code>DESC orders;</code> checks that the referenced column <code>orders.id</code> is <code>CHAR(36)</code>.</p>
+<p><strong>Q8</strong> Lists every foreign key in the current database: table, column, constraint name, the table and column it points at, and its <code>ON UPDATE</code> / <code>ON DELETE</code> rules (saved run: 9 rows). <code>KEY_COLUMN_USAGE</code> holds the columns; <code>REFERENTIAL_CONSTRAINTS</code> holds the rules. They join on constraint name + schema. Keep this query; it is the quickest way to audit relationships.</p>
+<h3 data-number="8.4.3" id="seed-carts-and-cart-items"><span class="header-section-number">8.4.3</span> Seed carts and cart items</h3>
+<p><strong>Q9</strong> <code>START TRANSACTION;</code>. The comments above it note that the generated columns (<code>is_active_cart</code>, <code>line_total</code>) are left out of the inserts, because MySQL computes them.</p>
+<p><strong>Q10–Q20</strong> Eleven <code>INSERT INTO carts ...</code> statements: 520 carts.</p>
+<p><strong>Q21–Q45</strong> Twenty-five <code>INSERT INTO cart_items ...</code> statements: 1,240 items.</p>
+<p><strong>Q46</strong> <code>COMMIT;</code></p>
+<blockquote>
+<p><strong>Saved-run notes.</strong></p>
+<ul>
+<li>The first time this block ran in the saved session it stopped at <code>Error 1062: Duplicate entry ... for key 'carts.PRIMARY'</code> (the carts were already there). The <code>cart_items</code> inserts were then run again in a second cell, which stopped at <code>Error 1452: Cannot add or update a child row ... fk_items_cart</code> after 450 items, because some items pointed at carts that had not been inserted.</li>
+<li>That second cell was an exact copy of Q21–Q45, so the conversion keeps the inserts <strong>once</strong>. The original is still in the git history.</li>
+<li>On a fresh database, with users and products loaded, Q9–Q46 run cleanly. If you hit 1452, load the parent rows first.</li>
+</ul>
+</blockquote>
+<h3 data-number="8.4.4" id="check-the-data"><span class="header-section-number">8.4.4</span> Check the data</h3>
+<p><strong>Q47</strong> <code>SELECT * FROM cart_items;</code>. <code>line_total</code> is filled in even though no insert supplied it.</p>
+<p><strong>Q48 / Q49</strong> <code>SELECT * FROM carts;</code> (the same check twice). Look at <code>is_active_cart</code>: <code>1</code> for active carts and <code>NULL</code> for every other status.</p>
+<p><strong>Q50</strong> <code>SELECT * FROM cart_items;</code> again.</p>
+<h2 data-number="8.5" id="complete-table-definition-2"><span class="header-section-number">8.5</span> Complete table definition</h2>
+<p>Copied from <code>CartTable/CartTable.sql</code>.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> carts (</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>              <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    user_id         <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    status          ENUM(<span class="st">&#39;active&#39;</span>,<span class="st">&#39;converted&#39;</span>,<span class="st">&#39;abandoned&#39;</span>,<span class="st">&#39;merged&#39;</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;active&#39;</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    currency        <span class="dt">CHAR</span>(<span class="dv">3</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;INR&#39;</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    converted_order_id <span class="dt">CHAR</span>(<span class="dv">36</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,        <span class="co">-- filled in at checkout</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    created_at      DATETIME    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    updated_at      DATETIME    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span> <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- only ONE active cart per user; NULLs (non-active) are exempt from the unique check</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    is_active_cart  TINYINT <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>                    (<span class="cf">CASE</span> <span class="cf">WHEN</span> status <span class="op">=</span> <span class="st">&#39;active&#39;</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="kw">NULL</span> <span class="cf">END</span>) STORED,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_user_active_cart (user_id, is_active_cart),</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_carts_user (user_id),</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_carts_status (status),</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_carts_user</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (user_id) <span class="kw">REFERENCES</span> users (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> cart_items (</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>              <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    cart_id         <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    product_id      <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    quantity        <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">1</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    unit_price      <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,           <span class="co">-- price snapshot when added</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    line_total      <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span> (unit_price <span class="op">*</span> quantity) STORED,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    created_at      DATETIME    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    updated_at      DATETIME    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span> <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>),</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- same product in same cart = one row; re-adding bumps quantity instead of duplicating</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_cart_product (cart_id, product_id),</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_cart_items_product (product_id),</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> chk_qty <span class="kw">CHECK</span> (quantity <span class="op">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_items_cart</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (cart_id) <span class="kw">REFERENCES</span> carts (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_items_product</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (product_id) <span class="kw">REFERENCES</span> products (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> carts</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ADD</span> <span class="kw">CONSTRAINT</span> fk_carts_order</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (converted_order_id) <span class="kw">REFERENCES</span> orders (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">SET</span> <span class="kw">NULL</span>;</span></code></pre></div>
+<h1 data-number="9" id="orders-and-order-items"><span class="header-section-number">9</span> Orders and Order Items</h1>
+<p class="lead">
+A placed order and its lines. Prices, names and addresses are copied in, so history never changes.
+</p>
+<h2 data-number="9.1" id="relationships-3"><span class="header-section-number">9.1</span> Relationships</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Link</th>
+<th>Foreign key</th>
+<th>On delete</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>users → orders</td>
+<td><code>orders.<wbr>user_<wbr>id</code></td>
+<td><code>RESTRICT</code></td>
+</tr>
+<tr class="even">
+<td>carts ↔︎ orders</td>
+<td><code>orders.<wbr>cart_<wbr>id / carts.<wbr>converted_<wbr>order_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+<tr class="odd">
+<td>orders → order_items</td>
+<td><code>order_<wbr>items.<wbr>order_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="even">
+<td>products → order_items</td>
+<td><code>order_<wbr>items.<wbr>product_<wbr>id</code></td>
+<td><code>SET NULL</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Notebook: <code>OrderTable.sql</code>. It creates <code>orders</code> and <code>order_items</code>, then sorts, filters and joins orders to users, and uses window functions to total them.</p>
+</blockquote>
+<blockquote>
+<p><strong>Load order:</strong> <code>orders</code> has a foreign key to <code>carts</code>, so run <strong>Q1–Q5 of CartTable</strong> (create <code>carts</code>/<code>cart_items</code>) before Q2 here. See the main README.</p>
+<p><strong>No seed data in this notebook.</strong> In the saved run the <code>orders</code> table already held 100 orders (loaded outside the notebooks), and the result counts below come from that data. On a fresh database Q5 onwards return empty results until you insert orders.</p>
+</blockquote>
+<h2 data-number="9.2" id="what-this-notebook-covers-3"><span class="header-section-number">9.2</span> What this notebook covers</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Syntax practiced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Table design</td>
+<td><code>ENUM</code> lifecycles, <code>DECIMAL(<wbr>12,<wbr>2)</code> money, <code>JSON</code> address snapshot, <code>CHECK</code> constraint, stored generated column</td>
+</tr>
+<tr class="even">
+<td>Foreign keys</td>
+<td><code>ON DELETE RESTRICT</code>, <code>ON DELETE SET NULL</code>, <code>ON DELETE CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td>Sorting / paging</td>
+<td><code>ORDER BY</code>, <code>LIMIT .<wbr>.<wbr>. OFFSET</code></td>
+</tr>
+<tr class="even">
+<td>Window function</td>
+<td><code>SUM(<wbr>total_<wbr>amount) OVER (<wbr>)</code></td>
+</tr>
+<tr class="odd">
+<td>Joins</td>
+<td><code>LEFT JOIN</code>, <code>INNER JOIN</code> with aliases</td>
+</tr>
+<tr class="even">
+<td>Aggregates</td>
+<td><code>COUNT(<wbr>*)</code>, <code>AVG(<wbr>)</code>, scalar subqueries</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="9.3" id="the-tables-1"><span class="header-section-number">9.3</span> The tables</h2>
+<p><strong><code>orders</code></strong>: one row per checkout.</p>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column group</th>
+<th>Columns</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identity</td>
+<td><code>id</code> (UUID PK), <code>order_<wbr>number</code> (<code>UNIQUE</code>, e.g. <code>ORD-2026-000094</code>)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Links</td>
+<td><code>user_<wbr>id</code> → <code>users</code> (<code>RESTRICT</code>), <code>cart_<wbr>id</code> → <code>carts</code> (<code>SET NULL</code>)</td>
+<td>You cannot delete a user who has orders</td>
+</tr>
+<tr class="odd">
+<td>Lifecycle</td>
+<td><code>status</code> (<code>pending</code> … <code>returned</code>), <code>payment_<wbr>status</code> (<code>pending</code> … <code>partially_<wbr>refunded</code>), <code>payment_<wbr>method</code> (<code>card/upi/netbanking/wallet/cod</code>), <code>payment_<wbr>reference</code></td>
+<td>Order and payment status are separate</td>
+</tr>
+<tr class="even">
+<td>Money</td>
+<td><code>currency</code>, <code>subtotal</code>, <code>discount_<wbr>amount</code>, <code>tax_<wbr>amount</code>, <code>shipping_<wbr>amount</code>, <code>total_<wbr>amount</code></td>
+<td><code>chk_<wbr>totals</code> rejects negative amounts</td>
+</tr>
+<tr class="odd">
+<td>Address snapshot</td>
+<td><code>shipping_<wbr>address JSON NOT NULL</code>, <code>billing_<wbr>address JSON</code></td>
+<td>A copy at order time, so later address edits don’t rewrite history</td>
+</tr>
+<tr class="even">
+<td>Shipping</td>
+<td><code>tracking_<wbr>number</code>, <code>carrier</code>, <code>customer_<wbr>note</code>, <code>placed_<wbr>at</code>, <code>shipped_<wbr>at</code>, <code>delivered_<wbr>at</code>, <code>cancelled_<wbr>at</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>order_items</code></strong>: one row per product in an order. It stores a snapshot of <code>product_name</code> / <code>product_sku</code> / <code>unit_price</code>, and <code>line_total</code> is generated as <code>unit_price * quantity - discount_amount + tax_amount</code>. <code>product_id</code> is <code>SET NULL</code> on product delete, so old orders survive; <code>order_id</code> is <code>CASCADE</code>.</p>
+<h2 data-number="9.4" id="query-by-query-walkthrough-3"><span class="header-section-number">9.4</span> Query-by-query walkthrough</h2>
+<p>Every statement below is one cell in <code>OrderTable.sql</code>. The <code>-- Q&lt;n&gt;</code> comment at the top of each cell matches the number here.</p>
+<h3 data-number="9.4.1" id="create-orders-and-order_items"><span class="header-section-number">9.4.1</span> Create <code>orders</code> and <code>order_items</code></h3>
+<p><strong>Q1</strong> <code>use ecommerce;</code></p>
+<p><strong>Q2</strong> <code>CREATE TABLE orders (...)</code>. It fails with a foreign-key error if <code>carts</code> does not exist yet (see load order above).</p>
+<p><strong>Q3</strong> <code>CREATE TABLE order_items (...)</code>. <code>line_total ... GENERATED ALWAYS AS (...) STORED</code> is computed by MySQL. Never insert a value into it.</p>
+<p><strong>Q4</strong> <code>show TABLES;</code></p>
+<h3 data-number="9.4.2" id="browse-sort-and-filter-orders"><span class="header-section-number">9.4.2</span> Browse, sort and filter orders</h3>
+<p><strong>Q5</strong> <code>SELECT * FROM orders limit 10 OFFSET 0;</code> is the first page of orders.</p>
+<p><strong>Q6</strong> Three scalar subqueries in one <code>SELECT</code> count users, products and carts side by side (saved run: 199 / 500 / 200). This is a quick way to check that seeding worked.</p>
+<p><strong>Q7</strong> Same as Q5.</p>
+<p><strong>Q8</strong> Selected columns, <code>ORDER BY updated_at</code>: the oldest-updated orders first.</p>
+<p><strong>Q9</strong> <code>ORDER BY order_number</code> sorts by the human-facing number.</p>
+<p><strong>Q10</strong> <code>WHERE status='confirmed'</code> (saved run: 12 rows).</p>
+<p><strong>Q11</strong> <code>WHERE payment_status='paid'</code> (saved run: the first 20).</p>
+<p><strong>Q12</strong> <code>SUM(total_amount) OVER () AS amount_received</code> is a <strong>window function</strong>. Unlike <code>SUM()</code> with <code>GROUP BY</code>, it keeps every row and adds the grand total of all matching rows as an extra column. <code>OVER ()</code> with empty brackets means “the whole result set”. The total is computed <strong>before</strong> <code>LIMIT</code>, so it covers every paid order, not just the 20 shown.</p>
+<p><strong>Q13</strong> <code>LIMIT 10 offset 1</code> skips the first row.</p>
+<p><strong>Q14</strong> <code>WHERE user_id='e2f504b6-...'</code> shows all orders for one user (saved run: 1 order, <code>ORD-2026-000094</code>).</p>
+<h3 data-number="9.4.3" id="joins-window-totals-and-aggregates"><span class="header-section-number">9.4.3</span> Joins, window totals and aggregates</h3>
+<p><strong>Q15</strong> <code>orders LEFT JOIN users ON orders.user_id = users.id</code> keeps every order, even one without a matching user. With <code>SELECT *</code> both tables’ <code>id</code>, <code>status</code>, <code>currency</code>, <code>created_at</code> columns appear, which is confusing. Prefer aliases and named columns, as in Q18.</p>
+<p><strong>Q16</strong> <code>SELECT DISTINCT * FROM orders;</code> returns 100 rows. Every row already has a unique <code>id</code>, so <code>DISTINCT *</code> removes nothing and only adds work.</p>
+<p><strong>Q17</strong> <code>COUNT(*)</code> gives 100.</p>
+<p><strong>Q18</strong> <code>orders AS o INNER JOIN users AS u ... WHERE o.status='delivered'</code> returns the delivered orders with the customer’s name (saved run: 36 rows).</p>
+<p><strong>Q19</strong> Q18 plus <code>SUM(total_amount) OVER() AS total_money</code>, which puts the revenue from delivered orders on every row.</p>
+<p><strong>Q20</strong> <code>WHERE u.first_name LIKE '%Navya%'</code> returns all orders by customers named Navya plus their combined value (saved run: 3 rows). A leading <code>%</code> cannot use an index, so MySQL scans the table.</p>
+<p><strong>Q21</strong> <code>AVG(total_amount)</code> gives 604.51 in the saved run.</p>
+<h2 data-number="9.5" id="complete-table-definition-3"><span class="header-section-number">9.5</span> Complete table definition</h2>
+<p>Copied from <code>OrderTable/OrderTable.sql</code>.</p>
+<div class="sourceCode" id="cb12"><pre class="long sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> orders (</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>              <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    order_number    <span class="dt">VARCHAR</span>(<span class="dv">32</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- human-facing, e.g. ORD-2026-000123 (app-generated)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    user_id         <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    cart_id         <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,           <span class="co">-- originating cart, for traceability</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    status          ENUM(<span class="st">&#39;pending&#39;</span>,<span class="st">&#39;confirmed&#39;</span>,<span class="st">&#39;processing&#39;</span>,<span class="st">&#39;shipped&#39;</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&#39;delivered&#39;</span>,<span class="st">&#39;cancelled&#39;</span>,<span class="st">&#39;refunded&#39;</span>,<span class="st">&#39;returned&#39;</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>                    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;pending&#39;</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    payment_status  ENUM(<span class="st">&#39;pending&#39;</span>,<span class="st">&#39;authorized&#39;</span>,<span class="st">&#39;paid&#39;</span>,<span class="st">&#39;failed&#39;</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&#39;refunded&#39;</span>,<span class="st">&#39;partially_refunded&#39;</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>                    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;pending&#39;</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    payment_method  ENUM(<span class="st">&#39;card&#39;</span>,<span class="st">&#39;upi&#39;</span>,<span class="st">&#39;netbanking&#39;</span>,<span class="st">&#39;wallet&#39;</span>,<span class="st">&#39;cod&#39;</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    payment_reference <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,        <span class="co">-- gateway txn id</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Money breakdown (all in `currency`)</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    currency        <span class="dt">CHAR</span>(<span class="dv">3</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;INR&#39;</span>,</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    subtotal        <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    discount_amount <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    tax_amount      <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    shipping_amount <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    total_amount    <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Address snapshots (immutable copy at time of order)</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    shipping_address JSON        <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    billing_address  JSON        <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Shipping / lifecycle</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    tracking_number <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    carrier         <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    customer_note   <span class="dt">VARCHAR</span>(<span class="dv">1000</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    placed_at       DATETIME    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    shipped_at      DATETIME    <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    delivered_at    DATETIME    <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    cancelled_at    DATETIME    <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    created_at      DATETIME    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>    updated_at      DATETIME    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span> <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>),</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_orders_number (order_number),</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_orders_user (user_id),</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_orders_status (status),</span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_orders_payment_status (payment_status),</span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_orders_placed_at (placed_at),</span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> chk_totals <span class="kw">CHECK</span> (</span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>        subtotal <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">AND</span> discount_amount <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">AND</span> tax_amount <span class="op">&gt;=</span> <span class="dv">0</span></span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>        <span class="kw">AND</span> shipping_amount <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">AND</span> total_amount <span class="op">&gt;=</span> <span class="dv">0</span></span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_orders_user</span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (user_id) <span class="kw">REFERENCES</span> users (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">RESTRICT</span>,</span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_orders_cart</span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (cart_id) <span class="kw">REFERENCES</span> carts (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">SET</span> <span class="kw">NULL</span></span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="long sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> order_items (</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>              <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    order_id        <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    product_id      <span class="dt">CHAR</span>(<span class="dv">36</span>)    <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,           <span class="co">-- SET NULL if product later deleted</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Product snapshot (preserved even if the catalog changes)</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    product_name    <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    product_sku     <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    quantity        <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">1</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    unit_price      <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    discount_amount <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    tax_amount      <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    line_total      <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>                    (unit_price <span class="op">*</span> quantity <span class="op">-</span> discount_amount <span class="op">+</span> tax_amount) STORED,</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    created_at      DATETIME    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>),</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_order_items_order (order_id),</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_order_items_product (product_id),</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> chk_oi_qty <span class="kw">CHECK</span> (quantity <span class="op">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_items_order</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (order_id) <span class="kw">REFERENCES</span> orders (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_order_items_product</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (product_id) <span class="kw">REFERENCES</span> products (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">SET</span> <span class="kw">NULL</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h1 data-number="10" id="warehouses"><span class="header-section-number">10</span> Warehouses</h1>
+<p class="lead">
+Places where stock is kept. The notebook is still a placeholder.
+</p>
+<h2 data-number="10.1" id="relationships-4"><span class="header-section-number">10.1</span> Relationships</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Link</th>
+<th>Foreign key</th>
+<th>On delete</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>warehouses → inventory</td>
+<td><code>inventory.<wbr>warehouse_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Notebook: <code>WarehouseTable.sql</code>. <strong>Placeholder.</strong> The original notebook was empty, so the <code>.sql</code> file holds only a heading cell.</p>
+</blockquote>
+<p>InventoryTable has a foreign key to <code>warehouses(id)</code>, so this table must exist before inventory can be created. The minimum it needs:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> warehouses (</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>   <span class="dt">CHAR</span>(<span class="dv">36</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    name <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    code <span class="dt">VARCHAR</span>(<span class="dv">50</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>The inventory seed rows use these eight warehouse ids, so insert a warehouse for each of them before running the inventory inserts:</p>
+<pre><code>04f9ec53-e084-4475-a055-8efe33e78548
+2e8dfb78-f6aa-4517-be15-8209648d3969
+6cca1c25-b9cf-4554-9128-6f9a557e1b35
+6f843145-5088-4c61-bf61-f2271c0738d3
+731d7681-8e85-475e-bed2-3aa853c157ab
+c822f797-d4d2-41db-8ced-6b19a681bb07
+edfb8ae0-224e-4088-a0db-d3031f5bb20a
+fde56185-e127-4b4b-a8f5-61fa66d66fef</code></pre>
+<p>When you write the real table, add the cells to <code>WarehouseTable.sql</code> (one statement per cell, with a blank line between cells) and document them here with <code>-- Q&lt;n&gt;</code> tags, the same way as the other folders.</p>
+<h1 data-number="11" id="inventory"><span class="header-section-number">11</span> Inventory</h1>
+<p class="lead">
+How many of each product each warehouse holds: the many-to-many bridge between products and warehouses.
+</p>
+<h2 data-number="11.1" id="relationships-5"><span class="header-section-number">11.1</span> Relationships</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Link</th>
+<th>Foreign key</th>
+<th>On delete</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>products → inventory</td>
+<td><code>inventory.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="even">
+<td>warehouses → inventory</td>
+<td><code>inventory.<wbr>warehouse_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Notebook: <code>InventoryTable.sql</code>. It creates <code>inventory</code>, the many-to-many bridge between <code>products</code> and <code>warehouses</code> that <strong>holds the stock numbers</strong>, and seeds 1,075 rows.</p>
+</blockquote>
+<blockquote>
+<p><strong>Needs <code>warehouses</code>.</strong> <code>inventory.warehouse_id</code> is a foreign key to <code>warehouses(id)</code>, but WarehouseTable is still a placeholder. Create that table (and insert the warehouse ids the seed uses) before running Q2 here.</p>
+</blockquote>
+<h2 data-number="11.2" id="what-this-notebook-covers-4"><span class="header-section-number">11.2</span> What this notebook covers</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Syntax practiced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M:N bridge table</td>
+<td><code>UNIQUE (<wbr>warehouse_<wbr>id, product_<wbr>id)</code> = one stock row per product per warehouse</td>
+</tr>
+<tr class="even">
+<td>Generated column with casts</td>
+<td><code>CAST(<wbr>.<wbr>.<wbr>. AS SIGNED)</code> so subtracting two <code>UNSIGNED</code> values can go negative</td>
+</tr>
+<tr class="odd">
+<td>Cascading FKs</td>
+<td><code>ON DELETE CASCADE</code> to both parents</td>
+</tr>
+<tr class="even">
+<td>Seeding</td>
+<td><code>START TRANSACTION</code> + 22 multi-row <code>INSERT</code>s + <code>COMMIT</code></td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="11.3" id="the-inventory-table"><span class="header-section-number">11.3</span> The <code>inventory</code> table</h2>
+<table>
+<colgroup>
+<col style="width: 53%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>UUID PK</td>
+</tr>
+<tr class="even">
+<td><code>warehouse_<wbr>id</code>, <code>product_<wbr>id</code></td>
+<td>FKs to <code>warehouses</code> and <code>products</code>, both <code>CASCADE</code>; unique together</td>
+</tr>
+<tr class="odd">
+<td><code>quantity_<wbr>on_<wbr>hand</code>, <code>quantity_<wbr>reserved</code></td>
+<td><code>INT UNSIGNED</code> inputs</td>
+</tr>
+<tr class="even">
+<td><code>quantity_<wbr>available</code></td>
+<td>Generated: <code>on_<wbr>hand - reserved</code></td>
+</tr>
+<tr class="odd">
+<td><code>reorder_<wbr>point</code>, <code>reorder_<wbr>quantity</code></td>
+<td>When to restock and how much</td>
+</tr>
+<tr class="even">
+<td><code>bin_<wbr>location</code></td>
+<td>Aisle-shelf code such as <code>B-35-4</code></td>
+</tr>
+<tr class="odd">
+<td><code>last_<wbr>restocked_<wbr>at</code>, <code>created_<wbr>at</code>, <code>updated_<wbr>at</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Why the <code>CAST</code>s: in MySQL, <code>UNSIGNED - UNSIGNED</code> stays unsigned, so <code>5 - 8</code> raises <em>BIGINT UNSIGNED value is out of range</em> instead of returning <code>-3</code>. Casting both sides to <code>SIGNED</code> first lets an over-reserved product show a negative number.</p>
+<h2 data-number="11.4" id="query-by-query-walkthrough-4"><span class="header-section-number">11.4</span> Query-by-query walkthrough</h2>
+<p>Every statement below is one cell in <code>InventoryTable.sql</code>. The <code>-- Q&lt;n&gt;</code> comment at the top of each cell matches the number here.</p>
+<p><strong>Q1</strong> <code>use ecommerce;</code></p>
+<p><strong>Q2</strong> <code>CREATE TABLE inventory (...)</code>. It needs <code>products</code> and <code>warehouses</code>.</p>
+<p><strong>Q3</strong> <code>DESC inventory;</code> shows 12 columns. <code>quantity_available</code> shows <code>STORED GENERATED</code> in the <code>Extra</code> column.</p>
+<p><strong>Q4</strong> <code>START TRANSACTION;</code>. The comments above it note that <code>quantity_available</code> is generated and therefore not inserted.</p>
+<p><strong>Q5–Q26</strong> Twenty-two <code>INSERT INTO inventory ...</code> statements: 21 × 50 rows + 25 rows = <strong>1,075 rows</strong> (the saved run shows each one succeeding).</p>
+<p><strong>Q27</strong> <code>COMMIT;</code></p>
+<p><strong>Q28</strong> <code>SELECT COUNT(*) FROM inventory;</code> gives 1,075.</p>
+<h3 data-number="11.4.1" id="try-next"><span class="header-section-number">11.4.1</span> Try next</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- products at or below their reorder point</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> product_id, warehouse_id, quantity_available, reorder_point</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> inventory</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> quantity_available <span class="op">&lt;=</span> reorder_point</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> quantity_available;</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- total stock per product across all warehouses</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> product_id, <span class="fu">SUM</span>(quantity_available) <span class="kw">AS</span> total_available</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> inventory</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> product_id</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> total_available <span class="kw">DESC</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">20</span>;</span></code></pre></div>
+<h2 data-number="11.5" id="complete-table-definition-4"><span class="header-section-number">11.5</span> Complete table definition</h2>
+<p>Copied from <code>InventoryTable/InventoryTable.sql</code>.</p>
+<div class="sourceCode" id="cb17"><pre class="long sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> inventory (</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>                 <span class="dt">CHAR</span>(<span class="dv">36</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    warehouse_id       <span class="dt">CHAR</span>(<span class="dv">36</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    product_id         <span class="dt">CHAR</span>(<span class="dv">36</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    quantity_on_hand   <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    quantity_reserved  <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    quantity_available <span class="dt">INT</span> <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>                       (<span class="fu">CAST</span>(quantity_on_hand <span class="kw">AS</span> SIGNED) <span class="op">-</span> <span class="fu">CAST</span>(quantity_reserved <span class="kw">AS</span> SIGNED)) STORED,</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    reorder_point      <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">10</span>,</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    reorder_quantity   <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">50</span>,</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    bin_location       <span class="dt">VARCHAR</span>(<span class="dv">30</span>)  <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,         <span class="co">-- aisle/shelf code</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    last_restocked_at  DATETIME     <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    created_at         DATETIME     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    updated_at         DATETIME     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>                                    <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>),</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- one stock record per product per warehouse = the M:N bridge</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_inventory_wh_product (warehouse_id, product_id),</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_inventory_product (product_id),</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_inventory_warehouse (warehouse_id),</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_inventory_warehouse</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (warehouse_id) <span class="kw">REFERENCES</span> warehouses (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_inventory_product</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (product_id)   <span class="kw">REFERENCES</span> products (<span class="kw">id</span>)   <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span></span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h1 data-number="12" id="wishlists"><span class="header-section-number">12</span> Wishlists</h1>
+<p class="lead">
+“Save for later”: the many-to-many bridge between users and products.
+</p>
+<h2 data-number="12.1" id="relationships-6"><span class="header-section-number">12.1</span> Relationships</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Link</th>
+<th>Foreign key</th>
+<th>On delete</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>users → wishlists</td>
+<td><code>wishlists.<wbr>user_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr class="even">
+<td>products → wishlists</td>
+<td><code>wishlists.<wbr>product_<wbr>id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Notebook: <code>WishlistTable.sql</code>. It creates <code>wishlists</code>, the many-to-many bridge between <code>users</code> and <code>products</code> (“save for later”), and seeds 516 entries. It needs UsersTable and ProductTable.</p>
+</blockquote>
+<h2 data-number="12.2" id="what-this-notebook-covers-5"><span class="header-section-number">12.2</span> What this notebook covers</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Syntax practiced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M:N bridge table</td>
+<td>Two FKs + <code>UNIQUE (<wbr>user_<wbr>id, product_<wbr>id)</code></td>
+</tr>
+<tr class="even">
+<td>Extra data on the link</td>
+<td><code>priority</code> ENUM, <code>note</code>, notification flags</td>
+</tr>
+<tr class="odd">
+<td>Seeding</td>
+<td><code>START TRANSACTION</code> + 11 multi-row <code>INSERT</code>s + <code>COMMIT</code></td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="12.3" id="the-wishlists-table"><span class="header-section-number">12.3</span> The <code>wishlists</code> table</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>UUID PK</td>
+</tr>
+<tr class="even">
+<td><code>user_<wbr>id</code> → <code>users</code>, <code>product_<wbr>id</code> → <code>products</code></td>
+<td>Both <code>ON DELETE CASCADE</code></td>
+</tr>
+<tr class="odd">
+<td><code>priority</code></td>
+<td><code>ENUM(<wbr>'low',<wbr>'medium',<wbr>'high')</code>, default <code>medium</code></td>
+</tr>
+<tr class="even">
+<td><code>note</code></td>
+<td>Optional, e.g. <code>'Birthday gift idea'</code></td>
+</tr>
+<tr class="odd">
+<td><code>notify_<wbr>on_<wbr>restock</code>, <code>notify_<wbr>on_<wbr>price_<wbr>drop</code></td>
+<td><code>TINYINT(<wbr>1)</code> flags</td>
+</tr>
+<tr class="even">
+<td><code>created_<wbr>at</code>, <code>updated_<wbr>at</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>UNIQUE KEY uq_wishlist_user_product (user_id, product_id)</code> stops a user from saving the same product twice. Inserting a duplicate fails with error 1062.</p>
+<h2 data-number="12.4" id="query-by-query-walkthrough-5"><span class="header-section-number">12.4</span> Query-by-query walkthrough</h2>
+<p>Every statement below is one cell in <code>WishlistTable.sql</code>. The <code>-- Q&lt;n&gt;</code> comment at the top of each cell matches the number here.</p>
+<p><strong>Q1</strong> <code>use ecommerce;</code></p>
+<p><strong>Q2</strong> <code>CREATE TABLE wishlists (...)</code>.</p>
+<p><strong>Q3</strong> <code>DESC wishlists;</code> shows 9 columns.</p>
+<p><strong>Q4</strong> <code>START TRANSACTION;</code></p>
+<p><strong>Q5–Q15</strong> Eleven <code>INSERT INTO wishlists ...</code> statements: 10 × 50 + 16 = <strong>516 rows</strong>. These inserts supply <code>created_at</code> themselves, so the wishlist dates are spread over 2025–2026 instead of all being “now”.</p>
+<p><strong>Q16</strong> <code>COMMIT;</code></p>
+<p><strong>Q17</strong> <code>SELECT * FROM wishlists;</code> returns 516 rows in the saved run.</p>
+<h3 data-number="12.4.1" id="try-next-1"><span class="header-section-number">12.4.1</span> Try next</h3>
+<div class="sourceCode" id="cb18"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- most-wished-for products</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.name, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> wished_by,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(w.notify_on_price_drop) <span class="kw">AS</span> wants_price_alert</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> wishlists w</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> products p <span class="kw">ON</span> p.<span class="kw">id</span> <span class="op">=</span> w.product_id</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.<span class="kw">id</span>, p.name</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> wished_by <span class="kw">DESC</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">10</span>;</span></code></pre></div>
+<h2 data-number="12.5" id="complete-table-definition-5"><span class="header-section-number">12.5</span> Complete table definition</h2>
+<p>Copied from <code>WishlistTable/WishlistTable.sql</code>.</p>
+<div class="sourceCode" id="cb19"><pre class="long sourceCode sql"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> wishlists (</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>                   <span class="dt">CHAR</span>(<span class="dv">36</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> (UUID()),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    user_id              <span class="dt">CHAR</span>(<span class="dv">36</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    product_id           <span class="dt">CHAR</span>(<span class="dv">36</span>)     <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    priority             ENUM(<span class="st">&#39;low&#39;</span>,<span class="st">&#39;medium&#39;</span>,<span class="st">&#39;high&#39;</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;medium&#39;</span>,</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    note                 <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">DEFAULT</span> <span class="kw">NULL</span>,          <span class="co">-- optional user note</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    notify_on_restock    TINYINT(<span class="dv">1</span>)   <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    notify_on_price_drop TINYINT(<span class="dv">1</span>)   <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    created_at           DATETIME     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    updated_at           DATETIME     <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>                                      <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (<span class="kw">id</span>),</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- a user can&#39;t save the same product twice</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> uq_wishlist_user_product (user_id, product_id),</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_wishlist_user (user_id),</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">KEY</span> idx_wishlist_product (product_id),</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_wishlist_user</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (user_id)    <span class="kw">REFERENCES</span> users (<span class="kw">id</span>)    <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_wishlist_product</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (product_id) <span class="kw">REFERENCES</span> products (<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h1 data-number="13" id="indexes-notebook"><span class="header-section-number">13</span> Indexes notebook</h1>
+<p class="lead">
+The <code>index</code> notebook looks at the indexes on <code>users</code>, checks how MySQL runs a search with <code>EXPLAIN ANALYZE</code>, and adds two more indexes.
+</p>
+<blockquote>
+<p>Notebook: <code>index.sql</code>. Run it after the tables are loaded. It looks at the indexes <code>users</code> already has, checks how MySQL runs a prefix search with <code>EXPLAIN ANALYZE</code>, and adds two single-column indexes.</p>
+</blockquote>
+<h2 data-number="13.1" id="what-this-notebook-covers-6"><span class="header-section-number">13.1</span> What this notebook covers</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Syntax practiced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inspecting indexes</td>
+<td><code>SHOW INDEX FROM</code></td>
+</tr>
+<tr class="even">
+<td>Query plans</td>
+<td><code>EXPLAIN ANALYZE</code> (MySQL 8.0.18+)</td>
+</tr>
+<tr class="odd">
+<td>Counting</td>
+<td><code>COUNT(<wbr>*)</code> with <code>IN (<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
+</tr>
+<tr class="even">
+<td>Creating indexes</td>
+<td><code>CREATE INDEX name ON table (<wbr>column)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="13.2" id="query-by-query-walkthrough-6"><span class="header-section-number">13.2</span> Query-by-query walkthrough</h2>
+<p>Every statement below is one cell in <code>index.sql</code>. The <code>-- Q&lt;n&gt;</code> comment at the top of each cell matches the number here.</p>
+<h3 data-number="13.2.1" id="inspect-the-table"><span class="header-section-number">13.2.1</span> Inspect the table</h3>
+<p><strong>Q1</strong> <code>USE ecommerce;</code></p>
+<p><strong>Q2</strong> <code>SHOW TABLES;</code> lists 9 tables in the saved run.</p>
+<p><strong>Q3</strong> <code>DESC users;</code></p>
+<p><strong>Q4</strong> <code>SHOW INDEX FROM users;</code> returns 6 rows in the saved run: <code>PRIMARY</code> (id), <code>uq_users_email</code>, <code>uq_users_phone</code>, <code>idx_users_status</code>, <code>idx_users_role</code>, <code>idx_users_deleted_at</code>. All of them came from the <code>CREATE TABLE</code> in UsersTable.</p>
+<h3 data-number="13.2.2" id="query-and-explain-analyze"><span class="header-section-number">13.2.2</span> Query and EXPLAIN ANALYZE</h3>
+<p><strong>Q5</strong> <code>WHERE email LIKE 'a%' ORDER BY id ASC</code> returns every email starting with “a” (saved run: 30 rows).</p>
+<p><strong>Q6</strong> <code>EXPLAIN ANALYZE</code> on Q5 <strong>runs</strong> the query and reports what actually happened. The saved plan:</p>
+<pre><code>-&gt; Sort: users.id  (rows=30)
+    -&gt; Index range scan on users using uq_users_email over (&#39;a&#39; &lt;= email &lt;= &#39;a…&#39;)</code></pre>
+<p>The prefix <code>LIKE 'a%'</code> became a <strong>range scan</strong> on the unique email index, followed by a sort, because the index is in email order and the query asked for <code>id</code> order. A pattern with a leading wildcard (<code>'%a'</code>) could not use the index at all.</p>
+<p><strong>Q7</strong> <code>COUNT(*)</code> gives 200 users.</p>
+<p><strong>Q8</strong> <code>status IN ('active','inactive')</code> gives 179.</p>
+<p><strong>Q9</strong> <code>status IN ('suspended','banned')</code> gives 21. 179 + 21 = 200, so every user has one of the four statuses.</p>
+<p><strong>Q10</strong> <code>role LIKE 'admin'</code> returns 2 rows. A <code>LIKE</code> with no wildcard works exactly like <code>=</code>, so write <code>role = 'admin'</code>.</p>
+<p><strong>Q11</strong> <code>role LIKE 'customer' ORDER BY last_name</code> returns 177 customers.</p>
+<blockquote>
+<p>Q9 and Q10 had no <code>;</code> at the end in the original notebook. One was added in the conversion.</p>
+</blockquote>
+<h3 data-number="13.2.3" id="add-indexes"><span class="header-section-number">13.2.3</span> Add indexes</h3>
+<p><strong>Q12</strong> <code>CREATE INDEX idx_first_name ON users (first_name);</code></p>
+<p><strong>Q13</strong> <code>CREATE INDEX idx_last_name ON users (last_name);</code>. Q11’s <code>ORDER BY last_name</code> can now read rows in index order instead of sorting them. Run <code>EXPLAIN</code> on Q11 again to compare.</p>
+<p><strong>Q14</strong> <code>SHOW INDEX FROM users;</code> now shows 8 rows. Running Q12 or Q13 a second time fails with <em>Duplicate key name</em>; drop an index with <code>DROP INDEX idx_first_name ON users;</code>.</p>
+<blockquote>
+<p>Indexes speed up reads but slow down every <code>INSERT</code>/<code>UPDATE</code> and use disk space. Add them for columns you actually filter, join or sort on.</p>
+</blockquote>
+<h1 data-number="14" id="sample-queries"><span class="header-section-number">14</span> Sample queries</h1>
+<p>Once everything is loaded, paste these into a query window:</p>
+<p><strong>Top 10 customers by lifetime spend</strong></p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> u.<span class="kw">id</span>, u.email,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(o.total_amount) <span class="kw">AS</span> lifetime_spend,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>)            <span class="kw">AS</span> orders_count</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span>   users  u</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span>   orders o <span class="kw">ON</span> o.user_id <span class="op">=</span> u.<span class="kw">id</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span>  o.status <span class="kw">IN</span> (<span class="st">&#39;delivered&#39;</span>,<span class="st">&#39;shipped&#39;</span>,<span class="st">&#39;processing&#39;</span>,<span class="st">&#39;confirmed&#39;</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span>  <span class="kw">BY</span> u.<span class="kw">id</span>, u.email</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span>  <span class="kw">BY</span> lifetime_spend <span class="kw">DESC</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span>  <span class="dv">10</span>;</span></code></pre></div>
+<p><strong>Products that are out of stock everywhere</strong></p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.<span class="kw">id</span>, p.sku, p.name</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span>   products p</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> inventory i</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>       <span class="kw">ON</span> i.product_id <span class="op">=</span> p.<span class="kw">id</span> <span class="kw">AND</span> i.quantity_available <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span>  i.<span class="kw">id</span> <span class="kw">IS</span> <span class="kw">NULL</span>;</span></code></pre></div>
+<p><strong>Active carts that have been sitting for more than 7 days (abandoned cart candidates)</strong></p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.<span class="kw">id</span>, c.user_id, c.updated_at,</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(ci.<span class="kw">id</span>) <span class="kw">AS</span> items, <span class="fu">SUM</span>(ci.line_total) <span class="kw">AS</span> cart_value</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span>   carts c</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span>   cart_items ci <span class="kw">ON</span> ci.cart_id <span class="op">=</span> c.<span class="kw">id</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span>  c.status <span class="op">=</span> <span class="st">&#39;active&#39;</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>   <span class="kw">AND</span> c.updated_at <span class="op">&lt;</span> (NOW() <span class="op">-</span> <span class="dt">INTERVAL</span> <span class="dv">7</span> <span class="dt">DAY</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span>  <span class="kw">BY</span> c.<span class="kw">id</span>, c.user_id, c.updated_at</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span>  <span class="kw">BY</span> cart_value <span class="kw">DESC</span>;</span></code></pre></div>
+<p><strong>Inventory items at or below their reorder point</strong></p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> w.<span class="kw">id</span>   <span class="kw">AS</span> warehouse_id,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>       p.sku, p.name,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>       i.quantity_available, i.reorder_point, i.reorder_quantity</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span>   inventory  i</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span>   products   p <span class="kw">ON</span> p.<span class="kw">id</span> <span class="op">=</span> i.product_id</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span>   warehouses w <span class="kw">ON</span> w.<span class="kw">id</span> <span class="op">=</span> i.warehouse_id</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span>  i.quantity_available <span class="op">&lt;=</span> i.reorder_point</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span>  <span class="kw">BY</span> i.quantity_available <span class="kw">ASC</span>;</span></code></pre></div>
+<p><strong>Wishlist demand — which products are most-wished-for and how many of those wishers want a restock alert?</strong></p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.sku, p.name,</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>)                                <span class="kw">AS</span> wished_by,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(w.notify_on_restock)                <span class="kw">AS</span> wants_restock_ping,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(w.notify_on_price_drop)             <span class="kw">AS</span> wants_price_drop_ping</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span>   wishlists w</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span>   products  p <span class="kw">ON</span> p.<span class="kw">id</span> <span class="op">=</span> w.product_id</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span>  <span class="kw">BY</span> p.<span class="kw">id</span>, p.sku, p.name</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span>  <span class="kw">BY</span> wished_by <span class="kw">DESC</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span>  <span class="dv">20</span>;</span></code></pre></div>
+<h1 data-number="15" id="resetting-and-troubleshooting"><span class="header-section-number">15</span> Resetting and troubleshooting</h1>
+<h2 data-number="15.1" id="resetting-the-database"><span class="header-section-number">15.1</span> Resetting the database</h2>
+<p>To start over from scratch:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DROP</span> <span class="kw">DATABASE</span> ecommerce;</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> ecommerce;</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> ecommerce;</span></code></pre></div>
+<p>Then re-run the notebooks in the recommended order.</p>
+<p>If you only need to wipe the data but keep the schema:</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> FOREIGN_KEY_CHECKS <span class="op">=</span> <span class="dv">0</span>;</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> order_items;</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> orders;</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> cart_items;</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> carts;</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> wishlists;</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> inventory;</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> warehouses;</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> products;</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="kw">TRUNCATE</span> <span class="kw">TABLE</span> users;</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> FOREIGN_KEY_CHECKS <span class="op">=</span> <span class="dv">1</span>;</span></code></pre></div>
+<h2 data-number="15.2" id="troubleshooting"><span class="header-section-number">15.2</span> Troubleshooting</h2>
+<p><strong><code>ERROR 1822: Failed to add the foreign key constraint. Missing index for constraint</code></strong> You ran the notebooks out of order — the referenced table does not exist yet. Follow the load order.</p>
+<p><strong><code>ERROR 3819: Check constraint is violated</code></strong> The seed <code>INSERT</code> includes a row that would make a monetary column negative. Either fix the row or temporarily disable the check (not recommended in production):</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @@SESSION.check_constraint_checks <span class="op">=</span> <span class="dv">0</span>;</span></code></pre></div>
+<p><strong><code>ERROR 1452: Cannot add or update a child row: a foreign key constraint fails</code></strong> A row references a <code>user_id</code> / <code>product_id</code> / <code>warehouse_id</code> that has not been inserted yet. Re-run the parent table’s notebook first.</p>
+<p><strong><code>Table 'ecommerce.warehouses' doesn't exist</code> while loading inventory</strong> The <code>WarehouseTable</code> notebook is a placeholder. Run the minimal <code>CREATE TABLE warehouses (...)</code> snippet shown in the warehouses section, then re-run the inventory notebook.</p>
+<p><strong>MySQL Workbench shows <code>Statement is unsafe because it uses a system function that may return a different value on the replication slave.</code></strong> Harmless warning on <code>DEFAULT (UUID())</code> when binary logging is on with statement-based replication. Either ignore, or switch to row-based:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> <span class="kw">GLOBAL</span> binlog_format <span class="op">=</span> <span class="st">&#39;ROW&#39;</span>;</span></code></pre></div>
+<p><strong>ENUM values not accepted</strong> ENUM values are case-sensitive in storage but case-insensitive in comparison. Use the lowercase value spelled exactly as in the schema (e.g. <code>'customer'</code>, not <code>'Customer'</code>).</p>
+<p><strong><code>Cannot delete or update a parent row: a foreign key constraint fails</code></strong> Some FKs are <code>ON DELETE RESTRICT</code> on purpose (e.g. <code>orders.user_id</code>). Soft-delete the user by setting <code>users.deleted_at = NOW()</code> instead of <code>DELETE</code>-ing.</p>
+<h1 data-number="16" id="glossary"><span class="header-section-number">16</span> Glossary</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning in this project</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Primary key (PK)</strong></td>
+<td>The column that uniquely identifies a row. Every table here uses <code>id CHAR(<wbr>36)</code> holding a UUID.</td>
+</tr>
+<tr class="even">
+<td><strong>UUID</strong></td>
+<td>A 36-character random id such as <code>33447f82-4021-4de9-ab17-8834b5367a5c</code>. <code>DEFAULT (<wbr>UUID(<wbr>))</code> makes MySQL create one.</td>
+</tr>
+<tr class="odd">
+<td><strong>Foreign key (FK)</strong></td>
+<td>A column that must match a primary key in another table, e.g. <code>orders.<wbr>user_<wbr>id → users.<wbr>id</code>.</td>
+</tr>
+<tr class="even">
+<td><strong>ON DELETE CASCADE</strong></td>
+<td>Deleting the parent row deletes the child rows too (deleting a cart deletes its items).</td>
+</tr>
+<tr class="odd">
+<td><strong>ON DELETE SET NULL</strong></td>
+<td>Deleting the parent sets the child’s FK column to <code>NULL</code> (deleting a product keeps old order lines).</td>
+</tr>
+<tr class="even">
+<td><strong>ON DELETE RESTRICT</strong></td>
+<td>Deleting the parent is refused while child rows exist (a user with orders cannot be deleted).</td>
+</tr>
+<tr class="odd">
+<td><strong>Unique key (UK)</strong></td>
+<td>No two rows may share the value, e.g. <code>users.<wbr>email</code>, or a pair such as <code>(<wbr>cart_<wbr>id, product_<wbr>id)</code>.</td>
+</tr>
+<tr class="even">
+<td><strong>ENUM</strong></td>
+<td>A column that only accepts the listed values, e.g. <code>status ENUM(<wbr>'active',<wbr>'inactive',<wbr>.<wbr>.<wbr>.<wbr>)</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Generated column</strong></td>
+<td>A column MySQL computes from other columns, e.g. <code>line_<wbr>total = unit_<wbr>price * quantity</code>. Never insert into it.</td>
+</tr>
+<tr class="even">
+<td><strong>CHECK constraint</strong></td>
+<td>A rule every row must pass, e.g. <code>quantity &gt; 0</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Soft delete</strong></td>
+<td>Marking a row deleted with <code>deleted_<wbr>at = NOW(<wbr>)</code> instead of removing it.</td>
+</tr>
+<tr class="even">
+<td><strong>Bridge table</strong></td>
+<td>A table that links two others many-to-many: <code>inventory</code>, <code>wishlists</code>, <code>cart_<wbr>items</code>, <code>order_<wbr>items</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Snapshot column</strong></td>
+<td>A copy of a value at a point in time, e.g. <code>order_<wbr>items.<wbr>product_<wbr>name</code>, so later edits don’t change history.</td>
+</tr>
+<tr class="even">
+<td><strong>Index</strong></td>
+<td>A sorted lookup structure that lets MySQL find rows without reading the whole table.</td>
+</tr>
+<tr class="odd">
+<td><strong>Covering index</strong></td>
+<td>An index that holds every column a query needs, so the table rows are never read.</td>
+</tr>
+<tr class="even">
+<td><strong>EXPLAIN / EXPLAIN ANALYZE</strong></td>
+<td>Shows how MySQL plans to run a query; <code>ANALYZE</code> actually runs it and reports timings.</td>
+</tr>
+<tr class="odd">
+<td><strong>View</strong></td>
+<td>A saved query you can select from like a table. It stores no data.</td>
+</tr>
+<tr class="even">
+<td><strong>Transaction</strong></td>
+<td>A group of statements that are saved together (<code>COMMIT</code>) or undone together (<code>ROLLBACK</code>).</td>
+</tr>
+<tr class="odd">
+<td><strong>Window function</strong></td>
+<td>An aggregate such as <code>SUM(<wbr>.<wbr>.<wbr>.<wbr>) OVER (<wbr>)</code> that adds a total to every row without grouping them.</td>
+</tr>
+<tr class="even">
+<td><strong>SQL Notebook</strong></td>
+<td>The VS Code extension that opens a <code>.<wbr>sql</code> file as cells you run one at a time.</td>
+</tr>
+</tbody>
+</table>
+</body></html>

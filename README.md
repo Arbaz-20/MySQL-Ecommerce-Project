@@ -11,6 +11,11 @@ the **SQL Notebook** extension, with **one query per cell**, so you can run the
 queries one at a time and see each result table inline. Every folder also has a
 `README.md` that explains each query in its notebook.
 
+> **Complete guide (PDF):** [`docs/Ecommerce-Database-Guide.pdf`](docs/Ecommerce-Database-Guide.pdf)
+> covers the whole project from start to end in one document: cover page, index with
+> page numbers, setup, load order, the ERD, one chapter per table, sample queries,
+> troubleshooting and a glossary.
+
 ---
 
 ## Table of contents
@@ -53,11 +58,17 @@ MySql Ecommerce Project/
 │   └── README.md               # query-by-query explanation
 ├── ProductTable/ ... WishlistTable/, index/   # same layout
 ├── docs/
+│   ├── Ecommerce-Database-Guide.pdf   # complete project guide (also .html / .md)
+│   ├── build-guide.py          # rebuilds the guide: python docs/build-guide.py
 │   ├── ERD.mmd                 # full-schema ERD, Mermaid source (every column)
 │   ├── ERD.svg                 # rendered diagram (zoomable)
-│   └── ERD.png                 # rendered diagram (image)
+│   ├── ERD.png                 # rendered diagram (image)
+│   └── ERD-overview.mmd/.svg   # relationships-only diagram
 └── README.md
 ```
+
+To rebuild the guide after changing a notebook or README (needs `pandoc` and
+Google Chrome): `python docs/build-guide.py`.
 
 Each table uses `CHAR(36)` UUIDs as primary keys, soft-delete columns where
 appropriate, ENUMs for fixed-value status fields, and foreign-key constraints
@@ -159,7 +170,7 @@ CREATE DATABASE IF NOT EXISTS ecommerce
 1. **File → Open Folder…** and select the `MySql Ecommerce Project` folder.
 2. In the Explorer, right-click **`UsersTable/UsersTable.sql`**, then **Open With…**, then **SQL Notebook**.
    (A normal double-click opens it as a plain SQL text file, which is also fine for reading.)
-3. To always open `.sql` files as notebooks, choose **Configure default editor for '*.sql'…** in the same *Open With* menu.
+3. To always open `.sql` files as notebooks, choose **Configure default editor for `'*.sql'`…** in the same *Open With* menu.
 
 ---
 
